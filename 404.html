@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>RailSure — Redirecting…</title>
+<script>
+(function(){
+  var p = location.pathname || '/';
+  // /v/CODE (optionally prefixed by the repo base path) -> <base>/?code=CODE
+  var m = p.match(/^(.*\/)v\/([A-Za-z0-9-]+)\/?$/);
+  if (m) { location.replace(m[1] + '?code=' + encodeURIComponent(m[2])); }
+  else { var base = p.replace(/[^/]*$/, ''); location.replace(base + '?code='); }
+})();
+</script></head><body><p>Redirecting to RailSure…</p></body></html>
