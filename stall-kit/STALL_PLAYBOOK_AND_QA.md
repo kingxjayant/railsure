@@ -56,10 +56,10 @@ Top-down view (front of desk faces the aisle; you stand behind it):
 ## 2. The 30-Second Stall Pitch (for judges passing by)
 
 > "Namaste! I'm Jayant — Marwari College Ranchi, Ideathon finalist.
-> This is the Rs 15 railway water bottle nobody can trust. 8,349 fake bottles seized across 168 inspections — PIB, 17 August 2026 — and the batch number cannot see a refill.
+> This is the Rs 14–15 railway water bottle nobody can trust. 8,349 fake bottles seized across 168 inspections — PIB, 17 August 2026 — and the batch number cannot see a refill.
 > RailSure fixes it with two layers: a destructible VOID film bridging cap and neck — tear it and judge for yourself — and a hidden QR underneath that opens a free portal. No app.
 > Scan this one… **GREEN — VERIFIED GENUINE • FIRST OPEN**. Now hand the same phone straight back and scan it again… **RED — ALREADY SCANNED / POSSIBLE REFILL**, with the first-scan timestamp and a one-tap Rail Madad 139 report.
-> Free for passengers. Paid by IRCTC at Rs 0.30 on a Rs 15 bottle — 2%. Want to scan the next one yourself?"
+> Free for passengers. Paid by IRCTC at Rs 0.20–0.30 on a Rs 14–15 bottle — about 2%. Want to scan the next one yourself?"
 
 Delivery notes: smile, hold the bottle at chest height, always hand the phone with the portal already open, never big-words.
 
@@ -77,7 +77,7 @@ Delivery notes: smile, hold the bottle at chest height, always hand the phone wi
 
 **[1:20–1:40] S6 — Live verification.** Switch to laptop. "This is the QRT enforcement view — every scan, every red alert, every hotspot. And the rule the whole product hangs on: the first scan burns the code. The same phone, three seconds later, is already RED." Then: "When the train enters a dead zone, the portal still verifies offline and hands you the 139 SMS."
 
-**[1:40–1:55] S7 + S7B — Scale & model.** "Four routes: retrofit film at Rs 0.25–0.35 a bottle today; hybrid laser at Rs 0.15–0.20; plain laser print at Rs 0.02–0.05; and the 2027 break-away cap at Rs 0.20–0.30. Nineteen Rail Neer plants, about 40 crore bottles a year — and the pilot does not need crores: ten lakh bottles at one plant costs Rs 5–6 lakh, all-in."
+**[1:40–1:55] S7 + S7B — Scale & model.** "Four routes: retrofit film at Rs 0.28–0.35 a bottle today; hybrid laser at Rs 0.15–0.18; plain laser print at Rs 0.02–0.05; and the 2027 break-away cap at Rs 0.20–0.25. Nineteen Rail Neer plants, about 18.4 lakh bottles a day (PIB, 5 Aug 2026) — and the pilot does not need crores: ten lakh bottles at one plant costs Rs 5–6 lakh, all-in."
 
 **[1:55–2:00] S8–S10 — Traction & ask.** "I cleared all four rounds. Top 60 college finalist, sole college finalist in the IRCTC water theme. All I ask: one supervised bottling-line trial. Ten thousand bottles. Ninety days. Thank you."
 
@@ -92,7 +92,7 @@ Embedded in the .pptx notes pane as well.
 5. **Physics** — Pick ONE row and go deep (refill + re-shrink). Close on the **1st Scan Lock** card: the first scan locks the code, any repeat is instant RED.
 6. **Live demo** — Narrate every tap. Have the phone hotspot ready. If the projector fails, do the demo on the phone itself — it is the same app.
 7. **Four models** — Do not read the table. Say: "pick by cost, not by hope — 1A ships in 30 days, 1B is the scale answer, 1C is the cheap tier, model 2 is the 2027 endgame."
-7B. **Pan-India scale + pilot** — Answer the money question before they ask: 19 plants, ~40 crore bottles, registry under a paisa a bottle, and a Rs 5–6 lakh pilot.
+7B. **Pan-India scale + pilot** — Answer the money question before they ask: 19 plants, ~18.4 lakh bottles a day (PIB, 5 Aug 2026), registry under a paisa a bottle, and a Rs 5–6 lakh pilot.
 8. **Model** — Say the Rs 3 crore/yr math plainly: 10 crore bottles × Rs 0.30. No hype.
 9. **Differentiation** — Let Top 60 / sole finalist speak, then: "all twenty serials work in this room right now."
 10. **Ask** — Small, specific, three items. Then silence. Let the QR sit on screen.
@@ -103,7 +103,7 @@ Embedded in the .pptx notes pane as well.
 PET bottles deform at 65–70 °C. The VOID acrylic adhesive bonds beyond 80 °C and its face stock is engineered to shatter. A hair dryer trips the VOID ghost image or destroys the film — never a clean removal. Removal is the evidence.
 
 **Q2. Stickers add cost — Indian Railways won't pay.**
-Four cost points, all planning estimates: 1A retrofit film Rs 0.25–0.35 a bottle; 1B hybrid laser + plain VOID strip Rs 0.15–0.20; 1C direct laser/inkjet only Rs 0.02–0.05; Phase-2 break-away cap Rs 0.20–0.30. Even the film route is about 2% of a Rs 15 MRP. IRCTC already spends more on seizures, fines and PR damage than any of these numbers.
+Four cost points, all planning estimates: 1A retrofit film Rs 0.28–0.35 a bottle; 1B hybrid laser + plain VOID strip Rs 0.15–0.18; 1C direct laser/inkjet only Rs 0.02–0.05; Phase-2 break-away cap Rs 0.20–0.25. Even the film route is about 2% of a Rs 14–15 MRP. IRCTC already spends more on seizures, fines and PR damage than any of these numbers.
 
 **Q3. What happens in a tunnel with zero network?**
 Verification is checked on-device against a seeded registry snapshot; the phone stores the scan locally and syncs when signal returns. In fully dead network the portal shows a neutral navy offline note with the SMS packet pre-filled for 139 — send it when you surface. Offline is **never** a third colour.
@@ -127,7 +127,7 @@ It is the only honest way to demo a duplicate at a stall: somewhere in the world
 40–50 micron destructible acrylic with peel-initiation slits is standard tamper-seal stock; it applies on existing labelers at full line speed. The supervised trial exists to validate exactly this on a real line before any promise is printed on packs.
 
 **Q10. What does IRCTC actually get?**
-Zero counterfeit liability, per-station fraud heatmaps (they only have seizure data today), faster RPF resolution via 139 packets with the bottle ID pre-filled, and a passenger-facing trust mark no competitor brand can copy for 12 months.
+Zero counterfeit liability, per-station fraud heatmaps (they only have seizure data today), faster RPF resolution via 139 packets with the bottle ID pre-filled, and a passenger-facing trust mark no competitor brand can copy for 12 months. **Two revenue lines:** a B2G/B2B verification fee of Rs 0.20–0.30 a bottle, and **Scan-to-Earn** — brands pay Rs 0.10–0.25 per GREEN scan for vouchers (RAILSURE20 — Rs 20 OFF IRCTC eCatering / Partner Travel Meal), brand-funded at **Rs 0 cost to Railways**. Passengers stay free; the rewards never hit the Railways budget.
 
 **Q11. What's your moat once Rail Neer clones this?**
 Registry data compounds — every scan is fraud intelligence no newcomer owns. Plus the two-part physical design (slit pattern + cap bridge geometry) and the four-round Ideathon validation this jury itself represents.
@@ -136,14 +136,14 @@ Registry data compounds — every scan is fraud intelligence no newcomer owns. P
 Because the packaging company has the film — I have the registry, the route intelligence, the passenger habit and the first-mover pilot. The film vendors I have lined up want a registry to sell against. That is me.
 
 **Q13. Walk me through the four hardware models — cost, limitation, solution.**
-*(All figures are planning estimates at about 40 crore bottles/yr scale.)*
-- **1A — VOID BridgeSeal + hidden QR sticker (immediate retrofit).** Rs 0.25–0.35 per bottle. Setup Rs 60 lakh–1 crore for the 19-plant line work; running Rs 10–14 crore a year. **Limitation:** two-layer sticker material waste and a 500–1,000 piece custom-roll MOQ. **Solution:** Day-1 zero-downtime rollout on existing Rail Neer lines while laser and cap tooling is prepared.
-- **1B — Hybrid: direct laser QR + plain VOID strip (best cost–security balance).** Rs 0.15–0.20 per bottle (laser about Rs 0.03 + plain VOID strip). Setup Rs 1–1.5 crore for CO2/UV laser coders; running Rs 6–8 crore a year. **Limitation:** one-time laser coder installation per line. **Solution:** removes the inner QR sticker, cuts recurring cost by about 45%, keeps full VOID + hidden-QR security.
+*(All figures are planning estimates at 19-plant scale, ~18.4 lakh bottles a day — PIB, 5 Aug 2026.)*
+- **1A — VOID BridgeSeal + hidden QR sticker (immediate retrofit).** Rs 0.28–0.35 per bottle. Setup Rs 60 lakh–1 crore for the 19-plant line work; running Rs 10–14 crore a year. **Limitation:** two-layer sticker material waste and a 500–1,000 piece custom-roll MOQ. **Solution:** Day-1 zero-downtime rollout on existing Rail Neer lines while laser and cap tooling is prepared.
+- **1B — Hybrid: direct laser QR + plain VOID strip (best cost–security balance).** Rs 0.15–0.18 per bottle (laser about Rs 0.03 + plain VOID strip). Setup Rs 1–1.5 crore for CO2/UV laser coders; running Rs 6–8 crore a year. **Limitation:** one-time laser coder installation per line. **Solution:** removes the inner QR sticker, cuts recurring cost by about 45%, keeps full VOID + hidden-QR security.
 - **1C — Direct laser / inkjet only (ultra-low-cost, zero sticker).** Rs 0.02–0.05 per bottle. Setup Rs 1–1.5 crore; running Rs 1–2 crore a year. **Limitation:** no physical outer strip over the QR — shelf pre-scan risk unless the code sits under the cap or liner, and harder for a passenger to spot tampering at a glance. **Solution:** ultra-low-cost tier for high-speed lines, or paired with inner-cap / tamper-ring marking.
-- **2 — Phase 2: dual-lock break-away cap (zero-sticker long-term hardware).** Rs 0.20–0.30 per bottle. Setup Rs 20–30 lakh for injection-mould dies; running Rs 8–12 crore a year. **Limitation:** 9–12 month lead time for mould validation, FSSAI/BIS testing and capper calibration. **Solution:** zero stickers, laser QR sealed inside the snap-off outer dome, funded after Phase 1 proves ROI.
+- **2 — Phase 2: dual-lock break-away cap (zero-sticker long-term hardware).** Rs 0.20–0.25 per bottle. Setup Rs 20–30 lakh for injection-mould dies; running Rs 8–12 crore a year. **Limitation:** 9–12 month lead time for mould validation, FSSAI/BIS testing and capper calibration. **Solution:** outer snap-off plastic dome hides a laser-etched QR on the inner cap — must snap to open, cannot be reattached. Zero stickers, zero waste, funded after Phase 1 proves ROI.
 
 **Q14. What does the whole thing cost Indian Railways — and what is the low-risk path?**
-Nineteen operational Rail Neer plants, about 40 crore bottles a year, about Rs 394 crore FY25 revenue. The cloud registry is under Rs 0.01 a bottle — roughly Rs 15–25 lakh a year. But Railways does **not** spend crores on day 1: a **10 lakh-bottle live pilot at one plant costs Rs 5–6 lakh total**, all-in, for 90 days. Only after that pilot proves seal-damage under 2%, scan conversion over 60% and 100% refilled-bottle detection does the national spend ladder start — Rs 60 lakh–1 crore for a Phase-1 retrofit, then Rs 1–1.5 crore for hybrid laser coders, then Rs 20–30 lakh for Phase-2 cap moulds.
+Nineteen operational Rail Neer plants, about 18.4 lakh bottles a day (PIB, 5 Aug 2026), about Rs 394 crore FY25 revenue. The cloud registry is under Rs 0.01 a bottle — roughly Rs 15–25 lakh a year. But Railways does **not** spend crores on day 1: a **10 lakh-bottle live pilot at one plant costs Rs 5–6 lakh total**, all-in, for 90 days. Only after that pilot proves seal-damage under 2%, scan conversion over 60% and 100% refilled-bottle detection does the national spend ladder start — Rs 60 lakh–1 crore for a Phase-1 retrofit, then Rs 1–1.5 crore for hybrid laser coders, then Rs 20–30 lakh for Phase-2 cap moulds.
 
 ## 6. Packing & Pre-Departure Checklist (14 Dec)
 

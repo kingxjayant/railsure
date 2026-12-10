@@ -352,6 +352,21 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 .reason{display:inline-flex; align-items:center; gap:6px; background:rgba(220,38,38,.10); border:1.5px solid var(--red);
   color:var(--red-dk); font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; margin-top:8px; margin-right:6px;}
 
+/* Scan-to-Earn reward banner — GREEN verdict only (green/white, no third colour) */
+.reward{margin-top:10px; background:#fff; border:1.5px solid var(--green); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(15,23,42,.08);}
+.reward-head{width:100%; display:flex; align-items:center; gap:8px; padding:11px 13px; background:var(--green-bg); border:0;
+  font:inherit; font-weight:800; font-size:13.5px; color:var(--green-dk); cursor:pointer; text-align:left;}
+.reward-head:focus-visible{outline:2px solid var(--green); outline-offset:-2px;}
+.reward-chev{margin-left:auto; font-size:11px; transition:transform .2s ease;}
+.reward-head.open .reward-chev{transform:rotate(180deg);}
+.reward-body{padding:12px 13px 13px; background:#fff; border-top:1.5px solid var(--green);}
+.reward-lead{margin:0 0 10px; font-size:13.5px; color:#0f172a; line-height:1.45;}
+.reward-lead strong{color:var(--green-dk);}
+.reward-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.reward-code{font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:800; font-size:16px; letter-spacing:.14em;
+  padding:8px 14px; background:var(--green-bg); border:1.5px dashed var(--green); border-radius:10px; color:var(--green-dk);}
+.reward-fine{margin:10px 0 0; font-size:11.5px; font-weight:700; color:var(--green-dk); opacity:.85;}
+
 /* 1-tap Rail Madad emphasis */
 .btn-madad{background:linear-gradient(135deg,#DC2626,#b91c1c); color:#fff; box-shadow:0 4px 14px rgba(220,38,38,.35);}
 
@@ -11569,6 +11584,18 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       '<span class="code-chip">' + (res.code || '—') + '</span>' +
       (meta.level === 'red' && REASON[res.state] ? '<br><span class="reason">⚠ ' + t('reason_lbl') + ': ' + REASON[res.state].replace(/_/g, ' ').toUpperCase() + '</span>' : '') +
       (meta.level === 'green' ? '<br><span class="reason" style="background:rgba(22,163,74,.12);border-color:var(--green);color:var(--green-dk)">🔒 seal burned at scan #1 — any re-scan is RED</span>' : '') +
+      (meta.level === 'green' ?
+        '<div class="reward" id="reward-box">' +
+          '<button type="button" class="reward-head" id="reward-toggle" aria-expanded="false" aria-controls="reward-body">' +
+            '<span aria-hidden="true">🎁</span> Passenger Scan-to-Earn Reward Unlocked <span class="reward-chev" aria-hidden="true">▾</span>' +
+          '</button>' +
+          '<div class="reward-body" id="reward-body" hidden>' +
+            '<p class="reward-lead">Partner Voucher Unlocked: <strong>Rs 20 OFF</strong> on IRCTC eCatering / Partner Travel Meal — Code: <strong>RAILSURE20</strong></p>' +
+            '<div class="reward-row"><span class="reward-code" id="reward-code">RAILSURE20</span>' +
+            '<button type="button" class="btn btn-green" id="reward-copy">1-Tap Copy</button></div>' +
+            '<p class="reward-fine">Funded by Brand Sponsors — Rs 0 cost to Railways</p>' +
+          '</div>' +
+        '</div>' : '') +
       '</div></div>';
     if (res.offline) html += '<div class="offline-strip">📴 ' + t('offline_note') + '</div>';
 
@@ -11607,6 +11634,20 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     }
 
     $('result').innerHTML = html;
+    const rwToggle = $('reward-toggle');
+    if (rwToggle) rwToggle.addEventListener('click', () => {
+      const body = $('reward-body');
+      const open = body.hidden;
+      body.hidden = !open;
+      rwToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      rwToggle.classList.toggle('open', open);
+    });
+    const rwCopy = $('reward-copy');
+    if (rwCopy) rwCopy.addEventListener('click', () => {
+      const done = () => { rwCopy.textContent = 'Copied ✓'; toast('Code RAILSURE20 copied'); setTimeout(() => { rwCopy.textContent = '1-Tap Copy'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('RAILSURE20').then(done).catch(() => fallbackCopy('RAILSURE20', done));
+      else fallbackCopy('RAILSURE20', done);
+    });
     const copyBtn = $('copy-btn');
     if (copyBtn) copyBtn.addEventListener('click', () => {
       const text = RS.buildReportPacket(res);
