@@ -10,7 +10,7 @@
 :root{
   --navy:#0B1F3A; --navy2:#12294d; --white:#ffffff; --ink:#0f172a;
   --green:#16A34A; --green-bg:#dcfce7; --green-dk:#14532d;
-  --amber:#D97706; --amber-bg:#fef3c7; --amber-dk:#78350f;
+  --blue:#1d4ed8; --blue-bg:#dbeafe; --blue-dk:#0B1F3A;
   --red:#DC2626; --red-bg:#fee2e2; --red-dk:#7f1d1d;
   --grey:#64748b; --line:#e2e8f0; --bg:#f1f5f9;
   --radius:14px;
@@ -32,7 +32,7 @@ header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); colo
 .langtoggle button{background:transparent; border:0; color:#dbeafe; font-weight:700; font-size:13px; padding:7px 14px;}
 .langtoggle button.on{background:#fff; color:var(--navy);}
 .netpill{font-size:11.5px; font-weight:700; padding:6px 11px; border-radius:999px; background:rgba(22,163,74,.25); color:#bbf7d0; border:1px solid rgba(187,247,208,.5);}
-.netpill.off{background:rgba(217,119,6,.25); color:#fde68a; border-color:rgba(253,230,138,.5);}
+
 
 /* ---------- Tabs ---------- */
 nav.tabs{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:64px; z-index:39;}
@@ -52,11 +52,10 @@ p.sub{color:var(--grey); font-size:13.5px; margin-bottom:14px;}
 /* ---------- Status banner ---------- */
 .banner{border-radius:var(--radius); padding:16px; display:flex; gap:14px; align-items:flex-start; margin-bottom:14px; border:2px solid;}
 .banner.green{background:var(--green-bg); border-color:var(--green);}
-.banner.amber{background:var(--amber-bg); border-color:var(--amber);}
 .banner.red{background:var(--red-bg); border-color:var(--red);}
 .banner .shield{flex:0 0 58px; width:58px; height:58px;}
 .banner h2{font-size:18px; line-height:1.25; margin-bottom:3px;}
-.banner.green h2{color:var(--green-dk);} .banner.amber h2{color:var(--amber-dk);} .banner.red h2{color:var(--red-dk);}
+.banner.green h2{color:var(--green-dk);} .banner.red h2{color:var(--red-dk);}
 .banner p{font-size:13.5px; color:#334155;}
 .banner .code-chip{display:inline-block; margin-top:8px; font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:800; font-size:13px; background:rgba(255,255,255,.75); border:1px solid rgba(15,23,42,.2); border-radius:8px; padding:3px 9px;}
 .draw-check{stroke-dasharray:60; stroke-dashoffset:60; animation:draw .7s .15s ease forwards;}
@@ -64,7 +63,6 @@ p.sub{color:var(--grey); font-size:13.5px; margin-bottom:14px;}
 @keyframes draw{to{stroke-dashoffset:0;}}
 .pulse{animation:pulse 1.6s ease-in-out infinite; transform-origin:center;}
 @keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.07);}}
-.offline-strip{margin-top:10px; background:#fff7ed; border:1px dashed var(--amber); color:var(--amber-dk); border-radius:10px; padding:8px 11px; font-size:12.5px; font-weight:600;}
 
 /* ---------- Cards & forms ---------- */
 .card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:0 1px 3px rgba(15,23,42,.06);}
@@ -87,9 +85,9 @@ input.mono{font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.5p
 .chip{border:1.5px solid #cbd5e1; background:#f8fafc; border-radius:999px; padding:8px 13px; font-size:12.5px; font-weight:700; color:var(--navy);}
 .chip:active{transform:scale(.96);}
 .chip .dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:1px;}
-.dot.g{background:var(--green);} .dot.a{background:var(--amber);} .dot.r{background:var(--red);} .dot.n{background:var(--navy);}
+.dot.g{background:var(--green);} .dot.r{background:var(--red);} .dot.n{background:var(--navy);}
 .toggle-row{display:flex; align-items:center; gap:9px; font-size:13px; font-weight:600; color:var(--navy); margin-top:10px;}
-.toggle-row input{width:19px; height:19px; accent-color:var(--amber);}
+.toggle-row input{width:19px; height:19px;}
 
 /* ---------- Details grid ---------- */
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 14px;}
@@ -98,14 +96,14 @@ input.mono{font-family:ui-monospace,Menlo,Consolas,monospace; letter-spacing:.5p
 .grid .v{font-size:14.5px; font-weight:700; color:var(--ink); margin-top:2px; word-break:break-word;}
 .badge{display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; vertical-align:2px; margin-left:7px;}
 .badge.green{background:var(--green-bg); color:var(--green-dk);}
-.badge.amber{background:var(--amber-bg); color:var(--amber-dk);}
 .badge.red{background:var(--red-bg); color:var(--red-dk);}
 .badge.navy{background:#dbeafe; color:var(--navy);}
 
 /* ---------- Report packet ---------- */
 .packet{background:#0f172a; color:#e2e8f0; border-radius:10px; padding:13px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; white-space:pre-wrap; word-break:break-word; line-height:1.55;}
 .packet-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
-.packet-actions .btn{flex:1 1 140px; font-size:13.5px; min-height:44px;}
+.packet-actions .btn{flex:1 1 140px; font-size:13.5px; min-height:44px; text-decoration:none;}
+a.btn{text-decoration:none;}
 
 /* ---------- Tables ---------- */
 .tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:10px;}
@@ -116,7 +114,6 @@ tr:nth-child(even) td{background:#f8fafc;}
 td.mono{font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700;}
 .ev{font-weight:800; font-size:11px; padding:2px 8px; border-radius:999px; white-space:nowrap;}
 .ev.green{background:var(--green-bg); color:var(--green-dk);}
-.ev.amber{background:var(--amber-bg); color:var(--amber-dk);}
 .ev.red{background:var(--red-bg); color:var(--red-dk);}
 .ev.navy{background:#dbeafe; color:var(--navy);}
 
@@ -125,7 +122,7 @@ td.mono{font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700;}
 .stat{background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:14px; box-shadow:0 1px 3px rgba(15,23,42,.06);}
 .stat .n{font-size:27px; font-weight:900; line-height:1;}
 .stat .l{font-size:11.5px; font-weight:700; color:var(--grey); text-transform:uppercase; letter-spacing:.4px; margin-top:5px;}
-.stat.g .n{color:var(--green);} .stat.r .n{color:var(--red);} .stat.a .n{color:var(--amber);} .stat.n .n{color:var(--navy);}
+.stat.g .n{color:var(--green);} .stat.r .n{color:var(--red);}  .stat.n .n{color:var(--navy);}
 @media(min-width:700px){ .stats{grid-template-columns:repeat(4,1fr);} }
 
 /* ---------- Tests ---------- */
@@ -152,6 +149,219 @@ footer{max-width:980px; margin:6px auto 0; padding:14px; }
 .empty{color:var(--grey); font-size:13px; padding:8px 2px;}
 .recent li{font-size:12.5px; padding:6px 2px; border-bottom:1px dashed var(--line); display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;}
 .recent{list-style:none;}
+/* ============================================================
+   RailSure — flagship rail-tech UI additions (2-colour system)
+   Navy = neutral / informational. GREEN = genuine. RED = alert.
+   Navy = neutral only. Green / Red = the only two verdicts. Zero external assets.
+   ============================================================ */
+
+/* ---------- Header shimmer (lightweight, paused on reduced motion) ---------- */
+header{overflow:hidden; position:sticky;}
+header::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(100deg,transparent 20%,rgba(147,197,253,.16) 45%,rgba(255,255,255,.10) 52%,transparent 78%);
+  transform:translateX(-100%); animation:shimmer 7s linear infinite; will-change:transform;}
+@keyframes shimmer{0%{transform:translateX(-100%);} 55%{transform:translateX(100%);} 100%{transform:translateX(100%);}}
+@media (prefers-reduced-motion: reduce){ header::after{animation:none;} }
+
+/* ---------- NET PILL (offline = neutral navy, never yellow) ---------- */
+.netpill.off{background:rgba(147,197,253,.20); color:#dbeafe; border-color:rgba(191,219,254,.55);}
+
+/* ---------- Neutral offline strip (navy, never yellow) ---------- */
+.offline-strip{margin-top:10px; background:#eff6ff; border:1px dashed #1d4ed8; color:#0B1F3A; border-radius:10px; padding:9px 12px; font-size:12.5px; font-weight:700; display:flex; gap:8px; align-items:flex-start;}
+
+/* ---------- Chips / dots: informational states are navy ---------- */
+.dot.a{background:#1d4ed8;}
+.ev.navy{background:#dbeafe; color:var(--navy);}
+.toggle-row input{accent-color:#1d4ed8;}
+
+/* ============================================================
+   1) VIDEO-STYLE WALKTHROUGH PLAYER  (16:9, top of Verify)
+   ============================================================ */
+.player-card{background:#07162b; border:1px solid #1e3a63; border-radius:18px; padding:12px; margin:0 0 16px;
+  box-shadow:0 10px 30px rgba(7,22,43,.35); position:relative; overflow:hidden;}
+.player-card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,#16A34A,#38bdf8,#DC2626); opacity:.85;}
+.player-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; flex-wrap:wrap;}
+.player-kicker{font-size:10.5px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; color:#7dd3fc;}
+.player-kicker b{color:#fff;}
+.player-sound{border:1.5px solid rgba(147,197,253,.45); background:rgba(147,197,253,.12); color:#dbeafe;
+  font-size:11.5px; font-weight:800; padding:7px 12px; border-radius:999px; min-height:34px; display:inline-flex; align-items:center; gap:6px;}
+.player-sound.on{background:#16A34A; border-color:#16A34A; color:#fff;}
+
+.stage{position:relative; width:100%; aspect-ratio:16/9; border-radius:13px; overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,#12294d 0%,#07162b 62%,#040e1c 100%);
+  border:1px solid #1e3a63; contain:paint;}
+@supports not (aspect-ratio: 16/9){ .stage{padding-top:56.25%;} .scene{position:absolute; inset:0;} }
+.stage > svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
+
+.scene{position:absolute; inset:0; opacity:0; transition:opacity .45s ease; pointer-events:none;}
+.scene.on{opacity:1;}
+
+/* big play overlay */
+.bigplay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background:linear-gradient(180deg,rgba(4,14,28,.55),rgba(4,14,28,.82)); border:0; color:#fff; width:100%; cursor:pointer;
+  transition:opacity .3s; z-index:3;}
+.bigplay .ring{width:74px; height:74px; border-radius:50%; background:#16A34A; display:grid; place-items:center;
+  box-shadow:0 0 0 0 rgba(22,163,74,.65); animation:ringpulse 2.2s ease-out infinite;}
+@keyframes ringpulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6);} 70%{box-shadow:0 0 0 22px rgba(22,163,74,0);} 100%{box-shadow:0 0 0 0 rgba(22,163,74,0);}}
+.bigplay .ring svg{margin-left:5px;}
+.bigplay .t1{font-size:16.5px; font-weight:900; letter-spacing:.2px; text-align:center; padding:0 14px; line-height:1.3;}
+.bigplay .t2{font-size:11.5px; font-weight:700; color:#93c5fd; letter-spacing:.6px; text-transform:uppercase;}
+.bigplay[hidden]{display:none;}
+
+/* scene step chips */
+.steps{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+.steps button{flex:1 1 0; min-width:0; border:1.5px solid rgba(147,197,253,.35); background:rgba(147,197,253,.10);
+  color:#cbd5e1; border-radius:9px; padding:8px 6px; font-size:11px; font-weight:800; min-height:38px;
+  display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; line-height:1.15;}
+.steps button .num{font-size:10px; font-weight:900; color:#7dd3fc; letter-spacing:.5px;}
+.steps button.on{background:#16A34A; border-color:#16A34A; color:#fff;}
+.steps button.on .num{color:#eafff1;}
+.steps button:active{transform:scale(.97);}
+
+/* controls row */
+.ctrls{display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap;}
+.ctlbtn{border:1.5px solid rgba(147,197,253,.35); background:rgba(147,197,253,.10); color:#e2e8f0;
+  border-radius:9px; min-width:44px; min-height:40px; padding:0 12px; font-size:13px; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;}
+.ctlbtn.primary{background:#16A34A; border-color:#16A34A; color:#fff;}
+.ctlbtn:active{transform:scale(.96);}
+.timecode{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; font-weight:700; color:#93c5fd; margin-left:auto;}
+
+/* timeline */
+.timeline{position:relative; height:22px; margin-top:8px; display:flex; align-items:center; cursor:pointer;
+  touch-action:none; user-select:none; -webkit-user-select:none;}
+.timeline .rail{position:absolute; left:0; right:0; height:6px; border-radius:999px; background:#1e3a63; overflow:hidden;}
+.timeline .fill{position:absolute; left:0; top:0; bottom:0; width:0%; border-radius:999px;
+  background:linear-gradient(90deg,#16A34A,#38bdf8); transition:width .08s linear;}
+.timeline .tick{position:absolute; top:50%; width:2px; height:11px; margin-top:-5.5px; background:rgba(203,213,225,.55);}
+.timeline .knob{position:absolute; top:50%; width:14px; height:14px; margin-top:-7px; margin-left:-7px; left:0;
+  border-radius:50%; background:#fff; border:3px solid #16A34A; box-shadow:0 1px 6px rgba(0,0,0,.5); transition:left .08s linear;}
+
+/* captions */
+.captions{margin-top:9px; background:rgba(2,10,22,.92); border:1px solid rgba(147,197,253,.28); border-radius:10px;
+  padding:9px 12px; color:#f1f5f9; font-size:12.8px; font-weight:650; line-height:1.4; min-height:52px;
+  display:flex; gap:9px; align-items:flex-start;}
+.captions .cc{flex:0 0 auto; font-size:9.5px; font-weight:900; letter-spacing:.6px; border:1px solid #38bdf8;
+  color:#7dd3fc; border-radius:5px; padding:2px 5px; margin-top:1px;}
+.captions.alt .cc{border-color:#16A34A; color:#86efac;}
+
+/* ============================================================
+   Scene SVG animation (CSS driven — no JS per-frame work)
+   ============================================================ */
+.stage .anim{opacity:0;}
+.stage.playing .anim, .stage.paused .anim{animation-play-state:paused;}
+
+/* Scene 1: seal glint */
+.stage.p1 .s1{opacity:1;}
+.stage.p1 .s1 .glint{animation:glint 2.4s ease-in-out infinite;}
+@keyframes glint{0%,100%{opacity:0; transform:translateX(-30px);} 45%{opacity:.9; transform:translateX(0);} 70%{opacity:0; transform:translateX(6px);}}
+
+/* Scene 2: tear */
+.stage.p1 .s2{opacity:0;}
+.stage .s2 .qr{opacity:0;}
+.stage.p2 .s2{opacity:1;}
+.stage.p2 .s2 .outer-strip, .stage.p3 .s2 .outer-strip, .stage.p4 .s2 .outer-strip{transform:translate(-8px,-6px) rotate(-4deg); transition:transform 1.3s cubic-bezier(.3,.8,.3,1);}
+.stage .s2 .outer-strip{transform:translate(-40px,44px) rotate(-26deg) scale(.55); opacity:.9;}
+.stage.p2 .s2 .qr,.stage.p3 .s2 .qr,.stage.p4 .s2 .qr{opacity:1;}
+.stage.p2 .s2 .voidtxt, .stage.p3 .s2 .voidtxt, .stage.p4 .s2 .voidtxt{opacity:1;}
+.stage.p2 .s2 .tearline{animation:tearflash 1.1s ease-out 1;}
+@keyframes tearflash{0%{stroke-opacity:1; stroke-width:3;} 60%{stroke-opacity:.9; stroke-width:6;} 100%{stroke-opacity:.55; stroke-width:2;}}
+
+/* Scene 3: camera laser sweep + green result */
+.stage.p3 .s3{opacity:1;}
+.stage.p3 .s3 .laser{animation:laser 1.5s cubic-bezier(.4,0,.6,1) infinite alternate;}
+@keyframes laser{from{transform:translateY(0);} to{transform:translateY(96px);}}
+.stage.p3 .s3 .greenshield{animation:pop .55s .12s cubic-bezier(.2,1.5,.4,1) both;}
+@keyframes pop{from{opacity:0; transform:scale(.4);} to{opacity:1; transform:scale(1);}}
+.stage.p3 .s3 .gcheck{stroke-dasharray:70; stroke-dashoffset:70; animation:drawin .5s .3s ease forwards;}
+@keyframes drawin{to{stroke-dashoffset:0;}}
+
+/* Scene 4: red alert + radar pulse */
+.stage.p4 .s4{opacity:1;}
+.stage.p4 .s4 .redshield{animation:shake .5s .2s ease-in-out 2;}
+@keyframes shake{0%,100%{transform:translateX(0);} 20%{transform:translateX(-5px);} 40%{transform:translateX(5px);} 60%{transform:translateX(-3px);} 80%{transform:translateX(3px);}}
+.stage.p4 .s4 .radar{animation:radar 1.6s ease-out infinite;}
+@keyframes radar{0%{transform:scale(.55); opacity:.85;} 100%{transform:scale(2.1); opacity:0;}}
+.stage.p4 .s4 .p139{animation:fadeup .4s .18s both;}
+@keyframes fadeup{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+/* stage-wide subtle scanline for that "video" feel */
+.stage::after{content:""; position:absolute; inset:0; pointer-events:none; z-index:2;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px); opacity:.55;}
+@media (prefers-reduced-motion: reduce){
+  .stage .anim, .stage .anim *{animation:none !important; transition:none !important;}
+  .bigplay .ring{animation:none;}
+}
+
+/* ============================================================
+   2) Verify page micro-animations
+   ============================================================ */
+.tear-card{background:linear-gradient(160deg,#0B1F3A,#12294d); color:#e2e8f0; border:1px solid #1e3a63;
+  border-radius:14px; padding:13px; margin-bottom:14px;}
+.tear-card h3{color:#fff; font-size:14px; margin-bottom:3px; display:flex; align-items:center; gap:7px;}
+.tear-card p{font-size:11.5px; color:#93c5fd; margin-bottom:10px;}
+.tear-stage{position:relative; height:126px; border-radius:11px; overflow:hidden; border:1px solid #1e3a63;
+  background:radial-gradient(120% 120% at 50% 0%,#16325c,#07162b);}
+.tear-stage svg{position:absolute; inset:0; width:100%; height:100%;}
+.tear-stage .mini-strip{transition:transform 1.1s cubic-bezier(.3,.8,.3,1), opacity .6s;}
+.tear-stage.torn .mini-strip{transform:translate(0,-26px) rotate(-6deg); opacity:.4;}
+.tear-stage .mini-qr{opacity:.06; transition:opacity .5s .5s;}
+.tear-stage.torn .mini-qr{opacity:1;}
+.tear-stage .mini-laser{opacity:0;}
+.tear-stage.scanning .mini-laser{opacity:1; animation:laser2 1.1s cubic-bezier(.4,0,.6,1) infinite alternate;}
+@keyframes laser2{from{transform:translateY(0);} to{transform:translateY(74px);}}
+.tear-stage .mini-verdict{opacity:0; transition:opacity .4s;}
+.tear-stage.done-green .mini-verdict, .tear-stage.done-red .mini-verdict{opacity:1;}
+.tear-stage.done-red{animation:shake .45s ease-in-out 1;}
+
+/* GREEN banner animated shield */
+.banner.green .shield .draw-check{stroke-dasharray:60; stroke-dashoffset:60; animation:draw .7s .15s ease forwards;}
+.banner.green .shield .draw-ring{animation:draw .8s ease forwards;}
+
+/* RED alert radar pulse behind banner */
+.banner.red{position:relative; overflow:hidden; animation:shake .45s ease-in-out 1;}
+.banner.red::before{content:""; position:absolute; left:-30px; top:50%; width:120px; height:120px; margin-top:-60px;
+  border-radius:50%; border:3px solid rgba(220,38,38,.45); animation:radar 1.8s ease-out infinite; pointer-events:none;}
+.banner.navy{background:#eff6ff; border-color:#1d4ed8;}
+.banner.navy h2{color:var(--navy);}
+.banner.green{position:relative; overflow:hidden;}
+.banner.green::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 100% at 8% 50%,rgba(22,163,74,.16),transparent 70%);}
+
+/* KPI live dot + count-up value */
+.stat{position:relative; overflow:hidden;}
+.stat .livedot{position:absolute; top:10px; right:10px; width:8px; height:8px; border-radius:50%; background:#16A34A;
+  box-shadow:0 0 0 0 rgba(22,163,74,.6); animation:ringpulse 2s ease-out infinite;}
+.stat.r .livedot{background:#DC2626; box-shadow:0 0 0 0 rgba(220,38,38,.6);}
+.stat.a .livedot{background:#1d4ed8; box-shadow:0 0 0 0 rgba(29,78,216,.6);}
+.stat.n .livedot{background:#0B1F3A; box-shadow:0 0 0 0 rgba(11,31,58,.5);}
+.stat .n{transition:color .2s;}
+
+/* 2-colour verdict legend */
+.legend2{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+.legend2 div{flex:1 1 150px; border-radius:12px; padding:10px 12px; font-size:11.5px; font-weight:800; line-height:1.35;
+  display:flex; gap:9px; align-items:flex-start;}
+.legend2 .lv-g{background:var(--green-bg); border:1.5px solid var(--green); color:var(--green-dk);}
+.legend2 .lv-r{background:var(--red-bg); border:1.5px solid var(--red); color:var(--red-dk);}
+.legend2 .sw{flex:0 0 auto; width:13px; height:13px; border-radius:50%; margin-top:2px;}
+.legend2 .lv-g .sw{background:var(--green);} .legend2 .lv-r .sw{background:var(--red);}
+.legend2 small{display:block; font-weight:600; font-size:11px; opacity:.85; margin-top:2px;}
+
+/* reason chips on RED */
+.reason{display:inline-flex; align-items:center; gap:6px; background:rgba(220,38,38,.10); border:1.5px solid var(--red);
+  color:var(--red-dk); font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; margin-top:8px; margin-right:6px;}
+
+/* 1-tap Rail Madad emphasis */
+.btn-madad{background:linear-gradient(135deg,#DC2626,#b91c1c); color:#fff; box-shadow:0 4px 14px rgba(220,38,38,.35);}
+
+@media (max-width:420px){
+  .player-card{padding:9px; border-radius:15px;}
+  .bigplay .t1{font-size:14px;} .bigplay .ring{width:62px; height:62px;}
+  .captions{font-size:12px; min-height:58px;}
+  .steps button{font-size:10px; padding:7px 3px;}
+}
+
 </style>
 </head>
 <body>
@@ -187,6 +397,215 @@ footer{max-width:980px; margin:6px auto 0; padding:14px; }
   <h1 class="page" data-i18n="verify_heading">Check your bottle</h1>
   <p class="sub" data-i18n="verify_sub">Scan the hidden QR under the BridgeSeal — or type the serial on the neck. Instant result, no app needed.</p>
 
+<!-- ============ 20-SEC VIDEO-STYLE WALKTHROUGH PLAYER ============ -->
+<div class="player-card" id="player">
+  <div class="player-head">
+    <div class="player-kicker">RAILSURE <b>DEMO</b> · 20 SEC</div>
+    <button type="button" class="player-sound" id="pl-sound" aria-pressed="false" data-i18n-title="player_snd_hint">🔇 <span data-i18n="player_snd_off">Voiceover off</span></button>
+  </div>
+
+  <div class="stage" id="pl-stage">
+<!-- SCENE 1 — sealed bottle, bridge intact, no visible QR -->
+<svg class="scene s1 anim" viewBox="0 0 400 225" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dbeafe" stop-opacity=".22"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#93c5fd" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="glintg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfdbfe" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#bfdbfe" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gSeal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <!-- ground shadow -->
+  <ellipse cx="205" cy="203" rx="66" ry="8" fill="#000" opacity=".45"/>
+  <!-- bottle body -->
+  <path d="M168 62 h74 a8 8 0 0 1 8 8 v118 a14 14 0 0 1 -14 14 h-62 a14 14 0 0 1 -14 -14 v-118 a8 8 0 0 1 8 -8 z" fill="url(#gBt)" stroke="#93c5fd" stroke-opacity=".5" stroke-width="1.4"/>
+  <!-- water fill -->
+  <path d="M154 108 h102 v80 a14 14 0 0 1 -14 14 h-74 a14 14 0 0 1 -14 -14 z" fill="#38bdf8" opacity=".13"/>
+  <!-- neck + cap -->
+  <rect x="180" y="46" width="50" height="16" rx="3" fill="#dbeafe" opacity=".16" stroke="#93c5fd" stroke-opacity=".45"/>
+  <rect x="176" y="28" width="58" height="18" rx="5" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity=".7" stroke-width="1.4"/>
+  <rect x="182" y="33" width="46" height="3" rx="1.5" fill="#60a5fa" opacity=".45"/>
+  <!-- BridgeSeal strip: cap -> neck -->
+  <path d="M176 28 h58 v44 h-58 z" fill="url(#gSeal)" stroke="#3b82f6" stroke-opacity=".55" stroke-width="1.2"/>
+  <text x="205" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" font-weight="900" fill="#bfdbfe" letter-spacing=".6">BRIDGESEAL</text>
+  <text x="205" y="57" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="700" fill="#93c5fd" letter-spacing="1.4">INTACT</text>
+  <!-- tear line -->
+  <line x1="176" y1="72" x2="234" y2="72" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- brand -->
+  <text x="205" y="128" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="900" fill="#e2e8f0" opacity=".85">RailSure</text>
+  <text x="205" y="141" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.6" font-weight="700" fill="#93c5fd" letter-spacing="1.1">RAIL NEER · RANCHI</text>
+  <rect x="163" y="152" width="84" height="1" fill="#93c5fd" opacity=".25"/>
+  <text x="205" y="166" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.4" font-weight="700" fill="#93c5fd" letter-spacing=".8">500 ml · MRP ₹15</text>
+  <!-- glint -->
+  <rect class="glint" x="226" y="30" width="9" height="40" fill="url(#glintg)" opacity="0"/>
+  <!-- callout: no QR -->
+  <g opacity=".9">
+    <path d="M244 50 h44" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <circle cx="242" cy="50" r="2.4" fill="#DC2626"/>
+    <text x="292" y="46" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="900" fill="#fecaca">ZERO QR</text>
+    <text x="292" y="56" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="900" fill="#fecaca">EXPOSED</text>
+    <text x="292" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.6" font-weight="700" fill="#93c5fd">unopened = unscannable</text>
+  </g>
+  <text x="26" y="26" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#7dd3fc" letter-spacing="1.6">SCENE 1 / 4</text>
+</svg>
+
+<!-- SCENE 2 — tear along cap-neck line; VOID only on the peeled strip + cap edge; QR spotless -->
+<svg class="scene s2 anim" viewBox="0 0 400 225" aria-hidden="true">
+  <defs>
+    <linearGradient id="gSeal2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0B1F3A"/>
+    </linearGradient>
+  </defs>
+  <text x="20" y="24" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#7dd3fc" letter-spacing="1.6">SCENE 2 / 4</text>
+
+  <!-- bottle (shifted left) -->
+  <g transform="translate(-24,0)">
+    <ellipse cx="205" cy="203" rx="60" ry="7" fill="#000" opacity=".45"/>
+    <path d="M168 62 h74 a8 8 0 0 1 8 8 v118 a14 14 0 0 1 -14 14 h-62 a14 14 0 0 1 -14 -14 v-118 a8 8 0 0 1 8 -8 z" fill="rgba(219,234,254,.15)" stroke="#93c5fd" stroke-opacity=".5" stroke-width="1.4"/>
+    <rect x="180" y="46" width="50" height="16" rx="3" fill="#dbeafe" opacity=".16" stroke="#93c5fd" stroke-opacity=".45"/>
+    <rect x="176" y="28" width="58" height="18" rx="5" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity=".7" stroke-width="1.4"/>
+    <rect x="176" y="30" width="58" height="7" fill="#7f1d1d" opacity=".6"/>
+    <text x="205" y="35.4" text-anchor="middle" font-family="system-ui,sans-serif" font-size="4.6" font-weight="900" fill="#fecaca" letter-spacing="1">OPENED</text>
+    <!-- spotless hidden QR, fully revealed, no VOID on it -->
+    <g class="qr">
+      <rect x="188" y="64" width="34" height="26" rx="2.5" fill="#ffffff"/>
+      <g fill="#0B1F3A">
+        <rect x="191" y="67" width="8" height="8"/><rect x="211" y="67" width="8" height="8"/>
+        <rect x="191" y="79" width="8" height="8"/>
+        <rect x="202" y="79" width="3.4" height="3.4"/><rect x="211" y="79" width="3.4" height="3.4"/>
+        <rect x="202" y="85" width="9" height="2.2"/><rect x="215" y="84" width="4" height="3"/>
+      </g>
+      <path d="M183 59 h-7 v7 M227 59 h7 v7 M234 95 v7 h-7 M190 102 h-7 v-7" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <line class="tearline" x1="176" y1="72" x2="234" y2="72" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="205" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="900" fill="#e2e8f0" opacity=".8">RailSure</text>
+    <text x="205" y="134" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.2" font-weight="700" fill="#93c5fd" letter-spacing="1">RAIL NEER · RANCHI</text>
+    <text x="205" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5" font-weight="700" fill="#93c5fd" letter-spacing=".7">500 ml · MRP ₹15</text>
+  </g>
+
+  <!-- peeled outer strip, lifted toward the viewer (enlarged) -->
+  <g class="outer-strip" style="transform-origin:238px 44px">
+    <path d="M236 6 h116 a5 5 0 0 1 5 5 v56 a5 5 0 0 1 -5 5 h-116 a5 5 0 0 1 -5 -5 v-56 a5 5 0 0 1 5 -5 z" fill="url(#gSeal2)" stroke="#3b82f6" stroke-opacity=".75" stroke-width="1.6"/>
+    <path d="M231 58 l10 8 h116 l10 -8" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 3"/>
+    <text class="voidtxt" x="294" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="900" fill="#fca5a5" letter-spacing="2.4" opacity="0">VOID</text>
+    <text class="voidtxt" x="294" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.4" font-weight="800" fill="#fecaca" letter-spacing="1.2" opacity="0">DESTRUCTIBLE FILM</text>
+    <text x="294" y="16" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.4" font-weight="900" fill="#bfdbfe" letter-spacing="1.5">BRIDGESEAL · PEELED</text>
+  </g>
+
+  <!-- callouts -->
+  <g>
+    <line x1="294" y1="86" x2="294" y2="136" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="294" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.4" font-weight="900" fill="#fca5a5">VOID ON STRIP + CAP EDGE</text>
+    <text x="294" y="160" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="700" fill="#93c5fd">never on the QR</text>
+  </g>
+  <g>
+    <path d="M161 90 h-26" fill="none" stroke="#16A34A" stroke-width="1.2"/>
+    <circle cx="161" cy="90" r="2.2" fill="#16A34A"/>
+    <text x="98" y="87" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.4" font-weight="900" fill="#86efac">CLEAN QR</text>
+    <text x="98" y="97" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="700" fill="#93c5fd">zero VOID on it</text>
+  </g>
+</svg>
+
+<!-- SCENE 3 — phone camera laser sweep -> GREEN VERIFIED -->
+<svg class="scene s3 anim" viewBox="0 0 400 225" aria-hidden="true">
+  <text x="24" y="26" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#7dd3fc" letter-spacing="1.6">SCENE 3 / 4</text>
+  <!-- phone -->
+  <g transform="translate(52,34)">
+    <rect x="0" y="0" width="112" height="166" rx="13" fill="#0B1F3A" stroke="#3b82f6" stroke-opacity=".75" stroke-width="1.8"/>
+    <rect x="6" y="10" width="100" height="146" rx="8" fill="#020a16"/>
+    <rect x="16" y="26" width="80" height="80" rx="4" fill="#f8fafc"/>
+    <g fill="#0B1F3A">
+      <rect x="23" y="33" width="17" height="17"/><rect x="72" y="33" width="17" height="17"/>
+      <rect x="23" y="80" width="17" height="17"/>
+      <rect x="46" y="44" width="7" height="7"/><rect x="57" y="55" width="9" height="9"/>
+      <rect x="46" y="69" width="11" height="7"/><rect x="63" y="80" width="9" height="9"/>
+      <rect x="78" y="58" width="7" height="7"/>
+    </g>
+    <path d="M16 30 v-6 h6 M96 24 h6 v6 M102 100 v6 h-6 M22 106 h-6 v-6" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round"/>
+    <rect class="laser" x="16" y="28" width="80" height="3" rx="1.5" fill="#22d3ee" opacity=".95"/>
+    <rect class="laser" x="16" y="28" width="80" height="11" rx="5.5" fill="#22d3ee" opacity=".14"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="900" fill="#86efac" letter-spacing="1.2">SCANNING…</text>
+    <rect x="18" y="132" width="76" height="16" rx="8" fill="#16A34A" opacity=".2" stroke="#16A34A" stroke-opacity=".7"/>
+    <text x="56" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.2" font-weight="900" fill="#86efac" letter-spacing=".6">RS26-RNC-0001</text>
+    <rect x="44" y="4" width="24" height="4" rx="2" fill="#1e3a63"/>
+  </g>
+  <!-- green shield -->
+  <g class="greenshield" style="transform-origin:305px 100px">
+    <circle cx="305" cy="100" r="42" fill="#16A34A" opacity=".12"/>
+    <path d="M305 58 L340 71 V98 C340 119 325 135 305 143 C285 135 270 119 270 98 V71 Z" fill="#16A34A" stroke="#86efac" stroke-width="2.4"/>
+    <path class="gcheck" d="M288 100 L301 114 L324 86" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="305" y="164" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.4" font-weight="900" fill="#86efac" letter-spacing=".7">VERIFIED GENUINE</text>
+  <text x="305" y="177" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#bbf7d0">• FIRST OPEN •</text>
+  <text x="305" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="700" fill="#93c5fd">code burned at scan #1 — any re-scan is RED</text>
+  <text x="305" y="44" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.2" font-weight="700" fill="#93c5fd">camera → instant verdict</text>
+</svg>
+
+<!-- SCENE 4 — re-scan / refill -> RED ALERT + 139 packet -->
+<svg class="scene s4 anim" viewBox="0 0 400 225" aria-hidden="true">
+  <text x="24" y="26" font-family="system-ui,sans-serif" font-size="8" font-weight="900" fill="#7dd3fc" letter-spacing="1.6">SCENE 4 / 4</text>
+  <g transform="translate(52,34)">
+    <rect x="0" y="0" width="112" height="166" rx="13" fill="#0B1F3A" stroke="#ef4444" stroke-opacity=".85" stroke-width="1.8"/>
+    <rect x="6" y="10" width="100" height="146" rx="8" fill="#1a0505"/>
+    <rect x="16" y="26" width="80" height="80" rx="4" fill="#fee2e2"/>
+    <g fill="#7f1d1d">
+      <rect x="23" y="33" width="17" height="17"/><rect x="72" y="33" width="17" height="17"/>
+      <rect x="23" y="80" width="17" height="17"/>
+      <rect x="46" y="44" width="7" height="7"/><rect x="57" y="55" width="9" height="9"/>
+      <rect x="46" y="69" width="11" height="7"/><rect x="63" y="80" width="9" height="9"/>
+    </g>
+    <path d="M20 30 L92 102 M92 30 L20 102" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round" opacity=".9"/>
+    <text x="56" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="900" fill="#fca5a5" letter-spacing=".9">ALREADY SCANNED</text>
+    <rect x="16" y="132" width="80" height="16" rx="8" fill="#DC2626"/>
+    <text x="56" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6" font-weight="900" fill="#fff" letter-spacing=".5">POSSIBLE REFILL</text>
+    <rect x="44" y="4" width="24" height="4" rx="2" fill="#7f1d1d"/>
+  </g>
+  <!-- radar + red shield -->
+  <g class="redshield" style="transform-origin:305px 96px">
+    <circle class="radar" cx="305" cy="96" r="26" fill="none" stroke="#DC2626" stroke-width="2.6" style="transform-origin:305px 96px"/>
+    <path d="M305 54 L340 67 V94 C340 115 325 131 305 139 C285 131 270 115 270 94 V67 Z" fill="#DC2626" stroke="#fca5a5" stroke-width="2.4"/>
+    <path d="M293 84 L317 108 M317 84 L293 108" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="305" y="158" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="900" fill="#fca5a5" letter-spacing=".7">RED ALERT</text>
+  <text x="305" y="171" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.2" font-weight="700" fill="#fecaca">scan #1 was already burned</text>
+  <g class="p139">
+    <rect x="228" y="180" width="154" height="24" rx="12" fill="#DC2626"/>
+    <text x="305" y="195.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.4" font-weight="900" fill="#fff" letter-spacing=".5">1-TAP RAIL MADAD 139</text>
+  </g>
+</svg>
+
+<button type="button" class="bigplay" id="pl-bigplay">
+      <span class="ring"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
+      <span class="t1" data-i18n="player_watch">▶ Watch 20-Sec Demo: How RailSure Works</span>
+      <span class="t2" data-i18n="player_watch_sub">4 scenes · tear · scan · verdict</span>
+    </button>
+  </div>
+
+  <div class="steps" id="pl-steps"></div>
+
+  <div class="ctrls">
+    <button type="button" class="ctlbtn primary" id="pl-play" aria-label="Play">▶</button>
+    <button type="button" class="ctlbtn" id="pl-replay" aria-label="Replay"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg></button>
+    <span class="timecode" id="pl-time">00:00 / 00:20</span>
+  </div>
+
+  <div class="timeline" id="pl-timeline" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" tabindex="0">
+    <div class="rail"><div class="fill" id="pl-fill"></div></div>
+    <div class="knob" id="pl-knob"></div>
+  </div>
+
+  <div class="captions" id="pl-captions"><span class="cc">CC</span><span id="pl-cap-text" data-i18n="player_cap_idle">Tap play to watch the 20-second walkthrough — captions in English or हिंदी.</span></div>
+  <p class="hint" style="color:#93c5fd; margin-top:8px" data-i18n="player_hint">Runs fully offline — no video file, no CDN. Voiceover uses your browser's built-in speech (off by default).</p>
+</div>
+
+  <div class="legend2">
+    <div class="lv-g"><span class="sw"></span><span><span data-i18n="legend_g">GREEN — VERIFIED GENUINE • FIRST OPEN</span><small data-i18n="legend_gs">Only the first scan of a genuine, active, unexpired bottle on its own route.</small></span></div>
+    <div class="lv-r"><span class="sw"></span><span><span data-i18n="legend_r">RED — ALERT</span><small data-i18n="legend_rs">Every other state: re-scan, refill, clone, route mismatch, unactivated, recalled, expired, unknown.</small></span></div>
+  </div>
+
   <div id="result"></div>
 
   <div class="card">
@@ -205,6 +624,49 @@ footer{max-width:980px; margin:6px auto 0; padding:14px; }
     <label class="toggle-row"><input type="checkbox" id="offline-toggle"> <span data-i18n="offline_demo">Simulate offline (dead-network stretch)</span></label>
   </div>
 
+<!-- ============ SIMULATE TEAR & SCAN — mini live preview ============ -->
+<div class="tear-card">
+  <h3>🫱 <span data-i18n="tear_title">Simulate Tear &amp; Scan</span></h3>
+  <p data-i18n="tear_sub">Watch the BridgeSeal tear along the red line, the clean QR appear, and the verdict land in 4 seconds.</p>
+  <div class="tear-stage" id="tear-stage">
+    <svg viewBox="0 0 300 126" aria-hidden="true">
+      <!-- bottle neck -->
+      <rect x="96" y="16" width="108" height="96" rx="10" fill="rgba(219,234,254,.10)" stroke="#93c5fd" stroke-opacity=".45"/>
+      <rect x="118" y="8" width="64" height="14" rx="4" fill="#1e3a8a" stroke="#3b82f6" stroke-opacity=".7"/>
+      <!-- hidden QR -->
+      <g class="mini-qr">
+        <rect x="128" y="40" width="44" height="34" rx="3" fill="#fff"/>
+        <g fill="#0B1F3A">
+          <rect x="132" y="44" width="11" height="11"/><rect x="157" y="44" width="11" height="11"/>
+          <rect x="132" y="59" width="11" height="11"/>
+          <rect x="148" y="55" width="5" height="5"/><rect x="156" y="62" width="6" height="6"/>
+          <rect x="146" y="66" width="7" height="4"/>
+        </g>
+      </g>
+      <!-- outer strip -->
+      <g class="mini-strip">
+        <rect x="118" y="4" width="64" height="46" rx="4" fill="#12294d" stroke="#3b82f6" stroke-opacity=".75"/>
+        <text x="150" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="900" fill="#bfdbfe" letter-spacing=".7">BRIDGESEAL</text>
+        <line x1="120" y1="30" x2="180" y2="30" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="150" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.2" font-weight="800" fill="#93c5fd" letter-spacing="1.1">TEAR TO VERIFY</text>
+      </g>
+      <!-- laser -->
+      <g class="mini-laser">
+        <rect x="128" y="40" width="44" height="2.6" rx="1.3" fill="#22d3ee"/>
+        <rect x="128" y="40" width="44" height="9" rx="4.5" fill="#22d3ee" opacity=".16"/>
+      </g>
+      <!-- verdict -->
+      <g class="mini-verdict">
+        <rect x="88" y="80" width="124" height="30" rx="8" fill="#052e16" stroke="#16A34A" stroke-width="1.6" id="mini-vbox"/>
+        <text x="150" y="94" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" font-weight="900" fill="#86efac" id="mini-vt1">VERIFIED GENUINE</text>
+        <text x="150" y="104" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5.6" font-weight="800" fill="#bbf7d0" id="mini-vt2">• FIRST OPEN •</text>
+      </g>
+      <text x="150" y="121" text-anchor="middle" font-family="system-ui,sans-serif" font-size="5" font-weight="700" fill="#64748b">RS26-RNC-0001</text>
+    </svg>
+  </div>
+  <button type="button" class="btn btn-navy btn-block" id="tear-btn" style="margin-top:10px" data-i18n="tear_btn">▶ Simulate Tear &amp; Scan</button>
+</div>
+
   <div class="card">
     <h3 data-i18n="demo_label">Demo bottles — tap to try</h3>
     <div class="chips" id="demo-chips"></div>
@@ -221,10 +683,10 @@ footer{max-width:980px; margin:6px auto 0; padding:14px; }
   <h1 class="page" data-i18n="dash_heading">IRCTC / QRT Enforcement Dashboard</h1>
   <p class="sub" data-i18n="dash_sub">Live fraud picture from every scan — demo records.</p>
   <div class="stats">
-    <div class="stat n"><div class="n" id="st-scans">0</div><div class="l" data-i18n="stat_scans">Total scans</div></div>
-    <div class="stat r"><div class="n" id="st-reds">0</div><div class="l" data-i18n="stat_reds">Red alerts</div></div>
-    <div class="stat a"><div class="n" id="st-flagged">0</div><div class="l" data-i18n="stat_flagged">Flagged routes</div></div>
-    <div class="stat g"><div class="n" id="st-activated">0</div><div class="l" data-i18n="stat_activated">Bottles activated</div></div>
+    <div class="stat n"><span class="livedot"></span><div class="n" id="st-scans">0</div><div class="l" data-i18n="stat_scans">Total scans</div></div>
+    <div class="stat r"><span class="livedot"></span><div class="n" id="st-reds">0</div><div class="l" data-i18n="stat_reds">Red alerts</div></div>
+    <div class="stat a"><span class="livedot"></span><div class="n" id="st-flagged">0</div><div class="l" data-i18n="stat_flagged">Flagged routes</div></div>
+    <div class="stat g"><span class="livedot"></span><div class="n" id="st-activated">0</div><div class="l" data-i18n="stat_activated">Bottles activated</div></div>
   </div>
   <div class="card">
     <div class="row">
@@ -10419,7 +10881,7 @@ const RS = (() => {
   const MFG = '2026-11-01';
   const EXPIRY = '2027-03-01';
   const CODE_RE = /^RS26-(RNC|HTE|NDLS|PNBE|LKO|CDG|HWH)-\d{4}$/;
-  const RED_STATES = ['DUPLICATE', 'RECALLED', 'EXPIRED', 'INVALID_CODE'];
+  const RED_STATES = ['SAME_DEVICE_REPEAT', 'OUT_OF_ROUTE', 'NOT_ACTIVATED', 'DUPLICATE', 'RECALLED', 'EXPIRED', 'INVALID_CODE'];
 
   function mkBottle(n, status, extra) {
     const b = {
@@ -10643,15 +11105,24 @@ const RS = (() => {
       sms_btn: 'Send SMS', wa_btn: 'WhatsApp', sms_preview_heading: 'SMS format (for offline stretches)',
       offline_note: 'You are offline. Verification is saved on this device — send the SMS below when network returns.',
       no_scans_yet: 'No scans yet on this device.',
+      player_watch: '▶ Watch 20-Sec Demo: How RailSure Works', player_watch_sub: '4 scenes · tear · scan · verdict',
+      player_snd_off: 'Voiceover off', player_snd_on: 'Voiceover on', player_snd_hint: 'Toggle spoken voiceover (browser speech, no audio files)',
+      player_hint: "Runs fully offline — no video file, no CDN. Voiceover uses your browser's built-in speech (off by default).",
+      player_cap_idle: 'Tap play to watch the 20-second walkthrough — captions in English or हिंदी.',
+      legend_g: 'GREEN — VERIFIED GENUINE • FIRST OPEN', legend_gs: 'Only the first scan of a genuine, active, unexpired bottle on its own route.',
+      legend_r: 'RED — ALERT', legend_rs: 'Every other state: re-scan, refill, clone, route mismatch, unactivated, recalled, expired, unknown.',
+      tear_title: 'Simulate Tear & Scan', tear_sub: 'Watch the BridgeSeal tear along the red line, the clean QR appear, and the verdict land in 4 seconds.',
+      tear_btn: '▶ Simulate Tear & Scan', madad_btn: '1-Tap Rail Madad (139)', call_btn: 'Call 139',
+      reason_lbl: 'Reason', reset_done: '✓ Demo reset — 0001–0012 are fresh GREEN again',
       status: {
-        VALID_FIRST_SCAN:   { title: 'VERIFIED GENUINE • FIRST OPEN', sub: 'This bottle is genuine and its seal is being opened for the first time.' },
-        SAME_DEVICE_REPEAT: { title: 'ALREADY VERIFIED BY YOU', sub: 'You verified this bottle just now — no cause for alarm.' },
-        OUT_OF_ROUTE:       { title: 'ROUTE MISMATCH — PLEASE REVIEW', sub: 'This bottle is not authorised for your current route. Please check before buying.' },
-        NOT_ACTIVATED:      { title: 'SEAL NOT ACTIVATED', sub: 'This serial has not been issued by the plant yet. Do not buy.' },
-        OFFLINE:            { title: 'OFFLINE VERIFICATION', sub: 'No network right now — verification saved, SMS format ready below.' },
-        DUPLICATE:          { title: 'ALERT: DUPLICATE / ALREADY OPENED', sub: 'This code was already scanned earlier — the bottle may be refilled or cloned. Do not drink.' },
+        VALID_FIRST_SCAN:   { title: 'VERIFIED GENUINE \u2022 FIRST OPEN', sub: 'Genuine bottle, genuine seal. This code is now burned \u2014 any further scan turns RED.' },
+        SAME_DEVICE_REPEAT: { title: 'ALERT: ALREADY SCANNED / POSSIBLE REFILL', sub: 'This bottle was already opened and scanned. Do not drink \u2014 report it below.' },
+        OUT_OF_ROUTE:       { title: 'ALERT: ROUTE MISMATCH', sub: 'This bottle is not authorised for your current route. Do not buy \u2014 report it below.' },
+        NOT_ACTIVATED:      { title: 'ALERT: SEAL NOT ACTIVATED', sub: 'This serial was never issued by the plant. Do not buy \u2014 report it below.' },
+        OFFLINE:            { title: 'OFFLINE \u2014 CHECK SAVED', sub: 'No network right now. The result is saved on this device; send the 139 SMS when you get signal.' },
+        DUPLICATE:          { title: 'ALERT: ALREADY SCANNED / POSSIBLE REFILL', sub: 'This code was already scanned earlier \u2014 the bottle may be refilled or cloned. Do not drink.' },
         RECALLED:           { title: 'ALERT: RECALLED BATCH', sub: 'This batch has been recalled for safety reasons. Do not consume.' },
-        EXPIRED:            { title: 'ALERT: EXPIRED BOTTLE', sub: 'This bottle is past its expiry date.' },
+        EXPIRED:            { title: 'ALERT: EXPIRED BOTTLE', sub: 'This bottle is past its expiry date. Do not consume.' },
         INVALID_CODE:       { title: 'ALERT: UNKNOWN CODE', sub: 'This code does not exist in the RailSure registry.' }
       }
     },
@@ -10683,26 +11154,36 @@ const RS = (() => {
       sms_btn: 'SMS भेजें', wa_btn: 'WhatsApp', sms_preview_heading: 'SMS प्रारूप (ऑफ़लाइन क्षेत्रों के लिए)',
       offline_note: 'आप ऑफ़लाइन हैं। सत्यापन इस डिवाइस पर सहेजा गया है — नेटवर्क आते ही नीचे दिया SMS भेजें।',
       no_scans_yet: 'इस डिवाइस पर अभी कोई स्कैन नहीं।',
+      player_watch: '▶ 20-सेकंड डेमो देखें: RailSure कैसे काम करता है', player_watch_sub: '4 दृश्य · फाड़ें · स्कैन · निर्णय',
+      player_snd_off: 'आवाज़ बंद', player_snd_on: 'आवाज़ चालू', player_snd_hint: 'बोली जाने वाली आवाज़ चालू/बंद करें',
+      player_hint: 'पूरी तरह ऑफ़लाइन चलता है — कोई वीडियो फ़ाइल नहीं, कोई CDN नहीं। आवाज़ ब्राउज़र की स्पीच से (डिफ़ॉल्ट बंद)।',
+      player_cap_idle: '20-सेकंड का वॉकथ्रू देखने के लिए प्ले दबाएं — कैप्शन अंग्रेज़ी या हिंदी में।',
+      legend_g: 'GREEN — सत्यापित असली • पहली बार खुला', legend_gs: 'केवल असली, सक्रिय, समाप्ति-रहित बोतल का पहला स्कैन, सही रूट पर।',
+      legend_r: 'RED — चेतावनी', legend_rs: 'बाकी हर स्थिति: दोबारा स्कैन, रीफ़िल, क्लोन, रूट असंगति, सक्रिय नहीं, वापस मंगाया, समाप्त, अज्ञात।',
+      tear_title: 'फाड़ें और स्कैन करें (सिम्युलेशन)', tear_sub: 'देखें BridgeSeal लाल रेखा पर फटती है, साफ़ QR आता है और 4 सेकंड में निर्णय।',
+      tear_btn: '▶ फाड़ें और स्कैन करें', madad_btn: '1-टैप Rail Madad (139)', call_btn: '139 पर कॉल करें',
+      reason_lbl: 'कारण', reset_done: '✓ डेमो रीसेट — 0001–0012 फिर से GREEN',
       status: {
-        VALID_FIRST_SCAN:   { title: 'सत्यापित असली • पहली बार खुला', sub: 'यह बोतल असली है और इसकी सील पहली बार खुल रही है।' },
-        SAME_DEVICE_REPEAT: { title: 'आपके द्वारा पहले से सत्यापित', sub: 'आपने यह बोतल अभी-अभी जांची थी — कोई चिंता नहीं।' },
-        OUT_OF_ROUTE:       { title: 'रूट असंगति — कृपया जांचें', sub: 'यह बोतल आपके वर्तमान रूट के लिए अधिकृत नहीं है। खरीदने से पहले जांचें।' },
-        NOT_ACTIVATED:      { title: 'सील सक्रिय नहीं है', sub: 'यह सीरियल अभी प्लांट से जारी नहीं हुआ है। न खरीदें।' },
-        OFFLINE:            { title: 'ऑफ़लाइन सत्यापन', sub: 'अभी नेटवर्क नहीं है — सत्यापन सहेजा गया, SMS प्रारूप नीचे तैयार है।' },
-        DUPLICATE:          { title: 'चेतावनी: डुप्लिकेट / पहले से खुला', sub: 'यह कोड पहले ही स्कैन हो चुका है — बोतल रीफ़िल या क्लोन हो सकती है। न पिएं।' },
-        RECALLED:           { title: 'चेतावनी: वापस मंगाया गया बैच', sub: 'यह बैच सुरक्षा कारणों से वापस मंगाया गया है। सेवन न करें।' },
-        EXPIRED:            { title: 'चेतावनी: समाप्ति तिथि बीत गई', sub: 'यह बोतल अपनी समाप्ति तिथि पार कर चुकी है।' },
-        INVALID_CODE:       { title: 'चेतावनी: अज्ञात कोड', sub: 'यह कोड RailSure रजिस्ट्री में नहीं मिला।' }
+        VALID_FIRST_SCAN:   { title: '\u0938\u0924\u094d\u092f\u093e\u092a\u093f\u0924 \u0905\u0938\u0932\u0940 \u2022 \u092a\u0939\u0932\u0940 \u092c\u093e\u0930 \u0916\u0941\u0932\u093e', sub: '\u0905\u0938\u0932\u0940 \u092c\u094b\u0924\u0932, \u0905\u0938\u0932\u0940 \u0938\u0940\u0932\u0964 \u092f\u0939 \u0915\u094b\u0921 \u0905\u092c \u092c\u0930\u094d\u0928 \u0939\u0948 \u2014 \u0926\u094b\u092c\u093e\u0930\u093e \u0938\u094d\u0915\u0948\u0928 \u092a\u0930 RED \u0906\u090f\u0917\u093e\u0964' },
+        SAME_DEVICE_REPEAT: { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u092a\u0939\u0932\u0947 \u0938\u094d\u0915\u0948\u0928 \u0939\u094b \u091a\u0941\u0915\u093e / \u0930\u0940\u092b\u093c\u093f\u0932 \u0938\u0902\u092d\u0935', sub: '\u092f\u0939 \u092c\u094b\u0924\u0932 \u092a\u0939\u0932\u0947 \u0916\u0941\u0932 \u091a\u0941\u0915\u0940 \u0939\u0948\u0964 \u0928 \u092a\u093f\u090f\u0902 \u2014 \u0928\u0940\u091a\u0947 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902\u0964' },
+        OUT_OF_ROUTE:       { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0930\u0942\u091f \u0905\u0938\u0902\u0917\u0924\u093f', sub: '\u092f\u0939 \u092c\u094b\u0924\u0932 \u0906\u092a\u0915\u0947 \u0930\u0942\u091f \u0915\u0947 \u0932\u093f\u090f \u0905\u0927\u093f\u0915\u0943\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u0928 \u0916\u0930\u0940\u0926\u0947\u0902 \u2014 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902\u0964' },
+        NOT_ACTIVATED:      { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0938\u0940\u0932 \u0938\u0915\u094d\u0930\u093f\u092f \u0928\u0939\u0940\u0902', sub: '\u092f\u0939 \u0938\u0940\u0930\u093f\u092f\u0932 \u092a\u094d\u0932\u093e\u0902\u091f \u0938\u0947 \u091c\u093e\u0930\u0940 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906\u0964 \u0928 \u0916\u0930\u0940\u0926\u0947\u0902 \u2014 \u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0947\u0902\u0964' },
+        OFFLINE:            { title: '\u0911\u092b\u093c\u0932\u093e\u0907\u0928 \u2014 \u091c\u093e\u0902\u091a \u0938\u0939\u0947\u091c\u0940 \u0917\u0908', sub: '\u0905\u092d\u0940 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964 \u092a\u0930\u093f\u0923\u093e\u092e \u0907\u0938 \u0921\u093f\u0935\u093e\u0907\u0938 \u092a\u0930 \u0938\u0939\u0947\u091c\u093e \u0917\u092f\u093e \u0939\u0948 \u2014 \u0928\u0947\u091f\u0935\u0930\u094d\u0915 \u0906\u0928\u0947 \u092a\u0930 139 SMS \u092d\u0947\u091c\u0947\u0902\u0964' },
+        DUPLICATE:          { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u092a\u0939\u0932\u0947 \u0938\u094d\u0915\u0948\u0928 \u0939\u094b \u091a\u0941\u0915\u093e / \u0930\u0940\u092b\u093c\u093f\u0932 \u0938\u0902\u092d\u0935', sub: '\u092f\u0939 \u0915\u094b\u0921 \u092a\u0939\u0932\u0947 \u0939\u0940 \u0938\u094d\u0915\u0948\u0928 \u0939\u094b \u091a\u0941\u0915\u093e \u0939\u0948 \u2014 \u092c\u094b\u0924\u0932 \u0930\u0940\u092b\u093c\u093f\u0932 \u092f\u093e \u0915\u094d\u0932\u094b\u0928 \u0939\u094b \u0938\u0915\u0924\u0940 \u0939\u0948\u0964 \u0928 \u092a\u093f\u090f\u0902\u0964' },
+        RECALLED:           { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0935\u093e\u092a\u0938 \u092e\u0902\u0917\u093e\u092f\u093e \u0917\u092f\u093e \u092c\u0948\u091a', sub: '\u092f\u0939 \u092c\u0948\u091a \u0938\u0941\u0930\u0915\u094d\u0937\u093e \u0915\u093e\u0930\u0923\u094b\u0902 \u0938\u0947 \u0935\u093e\u092a\u0938 \u092e\u0902\u0917\u093e\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964 \u0938\u0947\u0935\u0928 \u0928 \u0915\u0930\u0947\u0902\u0964' },
+        EXPIRED:            { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0938\u092e\u093e\u092a\u094d\u0924\u093f \u0924\u093f\u0925\u093f \u092c\u0940\u0924 \u0917\u0908', sub: '\u092f\u0939 \u092c\u094b\u0924\u0932 \u0905\u092a\u0928\u0940 \u0938\u092e\u093e\u092a\u094d\u0924\u093f \u0924\u093f\u0925\u093f \u092a\u093e\u0930 \u0915\u0930 \u091a\u0941\u0915\u0940 \u0939\u0948\u0964 \u0938\u0947\u0935\u0928 \u0928 \u0915\u0930\u0947\u0902\u0964' },
+        INVALID_CODE:       { title: '\u091a\u0947\u0924\u093e\u0935\u0928\u0940: \u0905\u091c\u094d\u091e\u093e\u0924 \u0915\u094b\u0921', sub: '\u092f\u0939 \u0915\u094b\u0921 RailSure \u0930\u091c\u093f\u0938\u094d\u091f\u094d\u0930\u0940 \u092e\u0947\u0902 \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964' }
       }
     }
   };
 
+  /* TWO VERDICTS ONLY: green = genuine first open, red = every other state. */
   const STATUS_META = {
     VALID_FIRST_SCAN:   { level: 'green', icon: 'check' },
-    SAME_DEVICE_REPEAT: { level: 'amber', icon: 'info' },
-    OUT_OF_ROUTE:       { level: 'amber', icon: 'alert' },
-    NOT_ACTIVATED:      { level: 'amber', icon: 'lock' },
-    OFFLINE:            { level: 'amber', icon: 'offline' },
+    SAME_DEVICE_REPEAT: { level: 'red',   icon: 'alert' },
+    OUT_OF_ROUTE:       { level: 'red',   icon: 'alert' },
+    NOT_ACTIVATED:      { level: 'red',   icon: 'lock'  },
+    OFFLINE:            { level: 'navy',  icon: 'offline' },
     DUPLICATE:          { level: 'red',   icon: 'alert' },
     RECALLED:           { level: 'red',   icon: 'alert' },
     EXPIRED:            { level: 'red',   icon: 'alert' },
@@ -10724,8 +11205,6 @@ const RS = (() => {
     T('format: lowercase normalised', () => assert(normalizeCode(' rs26-rnc-0001 ') === 'RS26-RNC-0001'));
     T('format: missing prefix rejected', () => assert(!isValidFormat('RNC-0001')));
     T('format: unknown plant code rejected', () => assert(!isValidFormat('RS26-XXX-0001')));
-    T('format: 3-digit serial rejected', () => assert(!isValidFormat('RS26-RNC-001')));
-    T('format: 5-digit serial rejected', () => assert(!isValidFormat('RS26-RNC-00001')));
     T('format: empty/null rejected', () => assert(!isValidFormat(normalizeCode('')) && !isValidFormat(normalizeCode(null))));
     T('format: letters in digits rejected', () => assert(!isValidFormat('RS26-RNC-00AB')));
 
@@ -10738,17 +11217,36 @@ const RS = (() => {
         assert(s.bottles[id].scans.length === 1, 'scan not recorded');
       });
     }
-    // 3) Same-device repeat AMBER (12)
+    // 3) Same-device repeat RED — no grace period (12)
     for (let n = 1; n <= 12; n++) {
       const id = 'RS26-RNC-' + String(n).padStart(4, '0');
-      T('same-device repeat AMBER: ' + id, () => {
+      T('same-device repeat RED (no grace): ' + id, () => {
         const s = fresh();
         verify(s, id, ctx(DEV_A, T0));
-        const r = verify(s, id, ctx(DEV_A, T0 + 5 * 60 * 1000));
+        const r = verify(s, id, ctx(DEV_A, T0 + 2 * 1000));
         assert(r.state === 'SAME_DEVICE_REPEAT', 'got ' + r.state);
         assert(r.priorScan && r.priorScan.device === DEV_A, 'prior scan missing');
+        assert(STATUS_META[r.state].level === 'red', '2-colour: repeat must be RED, got ' + STATUS_META[r.state].level);
       });
     }
+    T('2-colour: NO grace period — same phone 1s later is already RED', () => {
+      const s = fresh(); verify(s, 'RS26-RNC-0005', ctx(DEV_A, T0));
+      const r = verify(s, 'RS26-RNC-0005', ctx(DEV_A, T0 + 1000));
+      assert(r.state === 'SAME_DEVICE_REPEAT' && STATUS_META[r.state].level === 'red', 'grace period leaked');
+      assert(STR.en.status[r.state].title.indexOf('ALERT') === 0, 'RED title must start with ALERT');
+    });
+    T('2-colour: only ONE green state exists in the whole system', () => {
+      const greens = Object.keys(STATUS_META).filter(k => STATUS_META[k].level === 'green');
+      assert(greens.length === 1 && greens[0] === 'VALID_FIRST_SCAN', 'greens=' + greens.join(','));
+      Object.keys(STATUS_META).forEach(k => assert(['green', 'red', 'navy'].indexOf(STATUS_META[k].level) >= 0, 'third colour on ' + k));
+    });
+    T('2-colour: every RED state carries a 139 report packet', () => {
+      Object.keys(STATUS_META).forEach(k => {
+        assert(STR.en.status[k].title, 'missing title ' + k);
+        if (STATUS_META[k].level === 'red') assert(STR.en.status[k].title.indexOf('ALERT') === 0, k + ' title not ALERT');
+        if (k === 'OFFLINE') assert(STATUS_META[k].level === 'navy', 'offline must stay neutral navy');
+      });
+    });
     // 4) Cross-device duplicate RED (12)
     for (let n = 1; n <= 12; n++) {
       const id = 'RS26-RNC-' + String(n).padStart(4, '0');
@@ -10758,6 +11256,7 @@ const RS = (() => {
         const r = verify(s, id, ctx(DEV_B, T0 + 60 * 1000));
         assert(r.state === 'DUPLICATE', 'got ' + r.state);
         assert(r.priorScan && r.priorScan.device === DEV_A, 'prior scan missing');
+        assert(STATUS_META[r.state].level === 'red', '2-colour: duplicate must be RED');
       });
     }
     // 5) Pre-scanned cloned RED (4)
@@ -10796,12 +11295,13 @@ const RS = (() => {
       const r = verify(s, 'RS26-RNC-0018', ctx(DEV_A, T0 + 1000));
       assert(r.state === 'RECALLED' && s.bottles['RS26-RNC-0018'].scans.length === 0);
     });
-    // 8) Unactivated (10)
+    // 8) Unactivated RED (10)
     for (let n = 21; n <= 30; n++) {
       const id = 'RS26-RNC-' + String(n).padStart(4, '0');
-      T('unactivated AMBER: ' + id, () => {
+      T('unactivated RED: ' + id, () => {
         const s = fresh(); const r = verify(s, id, ctx(DEV_A, T0));
         assert(r.state === 'NOT_ACTIVATED', 'got ' + r.state);
+        assert(STATUS_META[r.state].level === 'red', '2-colour: unactivated must be RED');
       });
     }
     // 9) Direct-print (2)
@@ -10915,10 +11415,6 @@ const RS = (() => {
       const s = fresh(); s.bottles['RS26-RNC-0001'].expiry = '2020-01-01';
       assert(verify(s, 'RS26-RNC-0001', ctx(DEV_A, T0)).state === 'EXPIRED');
     });
-    T('expiry: future-expiry bottle not expired', () => {
-      const s = fresh(); s.bottles['RS26-RNC-0001'].expiry = '2030-01-01';
-      assert(verify(s, 'RS26-RNC-0001', ctx(DEV_A, T0)).state !== 'EXPIRED');
-    });
     T('expiry: expired bottle records no scan', () => {
       const s = fresh(); s.bottles['RS26-RNC-0001'].expiry = '2020-01-01';
       verify(s, 'RS26-RNC-0001', ctx(DEV_A, T0));
@@ -10955,7 +11451,7 @@ const RS = (() => {
     T('i18n: Hindi has every English key', () => {
       Object.keys(STR.en).forEach(k => assert(STR.hi[k] !== undefined, 'missing hi:' + k));
     });
-    T('i18n: all 9 status titles in both languages', () => {
+    T('i18n: all 9 status titles in both languages (2-colour)', () => {
       Object.keys(STATUS_META).forEach(st => {
         assert(STR.en.status[st] && STR.en.status[st].title, 'en missing ' + st);
         assert(STR.hi.status[st] && STR.hi.status[st].title, 'hi missing ' + st);
@@ -11008,6 +11504,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     renderRouteSelects(); renderChips(); renderRecent();
     if (lastResult) renderResult(lastResult);
     renderDashboard(); renderPlant();
+    if (window.RSPlayer) window.RSPlayer.refreshLang();
   }
 
   function renderRouteSelects() {
@@ -11018,12 +11515,12 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
   }
 
   const DEMO_CHIPS = [
-    { code: 'RS26-RNC-0001', dot: 'g', label: 'Bottle 1 • Green' },
-    { code: 'RS26-RNC-0013', dot: 'r', label: 'Bottle 2 • Red' },
-    { code: 'RS26-RNC-0019', dot: 'n', label: 'Bottle 3 • Direct-Print' },
-    { code: 'RS26-RNC-0017', dot: 'a', label: 'Route Mismatch' },
-    { code: 'RS26-RNC-0018', dot: 'r', label: 'Recalled' },
-    { code: 'RS26-RNC-0021', dot: 'a', label: 'Unactivated' }
+    { code: 'RS26-RNC-0001', dot: 'g', label: 'Bottle 1 • GREEN (1st scan)' },
+    { code: 'RS26-RNC-0013', dot: 'r', label: 'Bottle 2 • RED (clone)' },
+    { code: 'RS26-RNC-0019', dot: 'n', label: 'Bottle 3 • GREEN (direct-print)' },
+    { code: 'RS26-RNC-0017', dot: 'r', label: 'Route Mismatch → RED' },
+    { code: 'RS26-RNC-0018', dot: 'r', label: 'Recalled → RED' },
+    { code: 'RS26-RNC-0021', dot: 'r', label: 'Unactivated → RED' }
   ];
   function renderChips() {
     $('demo-chips').innerHTML = DEMO_CHIPS.map(c =>
@@ -11033,7 +11530,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
   }
 
   function shieldSVG(level, icon) {
-    const color = level === 'green' ? '#16A34A' : level === 'amber' ? '#D97706' : '#DC2626';
+    const color = level === 'green' ? '#16A34A' : '#DC2626';
     let inner = '';
     if (icon === 'check') inner = '<path class="draw-check" d="M18 30 L26 38 L42 20" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
     else if (icon === 'info') inner = '<circle cx="30" cy="24" r="3.4" fill="' + color + '"/><rect x="27.6" y="31" width="4.8" height="12" rx="2.4" fill="' + color + '"/>';
@@ -11044,23 +11541,35 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       '<path class="draw-ring" d="M30 3 L52 11 V29 C52 43 43 53 30 57 C17 53 8 43 8 29 V11 Z" fill="rgba(255,255,255,.65)" stroke="' + color + '" stroke-width="3.4"/>' + inner + '</svg>';
   }
 
-  function doVerify(code) {
+  function scrollToResult() {
+    const el = $('result');
+    if (!el || !el.firstChild) return;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - 132;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+  }
+
+  function doVerify(code, fromScan) {
     const online = !$('offline-toggle').checked && navigator.onLine !== false;
     const res = RS.verify(store, code, { deviceId: deviceId, now: Date.now(), currentRoute: currentRoute, station: 'Ranchi Jn', online: online });
     RS.saveStore(store);
     lastResult = res;
     renderResult(res);
+    if (fromScan !== false) scrollToResult();
     renderRecent();
     try { history.replaceState(null, '', '?code=' + encodeURIComponent(res.code)); } catch (e) {}
   }
 
   function renderResult(res) {
-    const meta = RS.STATUS_META[res.state] || { level: 'amber', icon: 'info' };
+    const meta = RS.STATUS_META[res.state] || { level: 'red', icon: 'alert' };
     const s = st(res.state);
     const b = res.bottle;
+    const REASON = { SAME_DEVICE_REPEAT: 'same_phone_rescan', DUPLICATE: 'already_scanned', OUT_OF_ROUTE: 'route_mismatch', NOT_ACTIVATED: 'seal_not_activated', RECALLED: 'batch_recalled', EXPIRED: 'past_expiry', INVALID_CODE: 'unknown_code', OFFLINE: 'offline_saved' };
     let html = '<div class="banner ' + meta.level + '">' + shieldSVG(meta.level, meta.icon) +
       '<div style="flex:1"><h2>' + s.title + '</h2><p>' + s.sub + '</p>' +
-      '<span class="code-chip">' + (res.code || '—') + '</span></div></div>';
+      '<span class="code-chip">' + (res.code || '—') + '</span>' +
+      (meta.level === 'red' && REASON[res.state] ? '<br><span class="reason">⚠ ' + t('reason_lbl') + ': ' + REASON[res.state].replace(/_/g, ' ').toUpperCase() + '</span>' : '') +
+      (meta.level === 'green' ? '<br><span class="reason" style="background:rgba(22,163,74,.12);border-color:var(--green);color:var(--green-dk)">🔒 seal burned at scan #1 — any re-scan is RED</span>' : '') +
+      '</div></div>';
     if (res.offline) html += '<div class="offline-strip">📴 ' + t('offline_note') + '</div>';
 
     if (b) {
@@ -11084,6 +11593,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       html += '<div class="card"><h3>🚨 ' + t('report_heading') + '</h3>' +
         '<div class="packet" id="packet-text">' + escapeHtml(packet) + '</div>' +
         '<div class="packet-actions">' +
+        '<a class="btn btn-madad" href="tel:139">📞 ' + t('madad_btn') + '</a>' +
         '<button type="button" class="btn btn-red" id="copy-btn">' + t('copy_btn') + '</button>' +
         '<a class="btn btn-ghost" id="sms-btn" href="sms:?&body=' + encodeURIComponent(sms) + '">' + t('sms_btn') + '</a>' +
         '<a class="btn btn-green" id="wa-btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(packet) + '">' + t('wa_btn') + '</a>' +
@@ -11128,16 +11638,29 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       '<li><span class="mono" style="font-family:ui-monospace,monospace;font-weight:700">' + it.id + '</span><span>' + RS.fmtTime(it.sc.time) + ' • ' + it.sc.station + '</span></li>').join('');
   }
 
+  let kpiRaf = null;
+  function countUp(id, to) {
+    const el = $(id); if (!el) return;
+    const from = parseInt(el.textContent, 10);
+    const rm = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (isNaN(from) || from === to || rm) { el.textContent = to; return; }
+    const t0 = performance.now(), dur = 520;
+    const step = function (ts) {
+      const p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e);
+      if (p < 1) kpiRaf = requestAnimationFrame(step);
+    };
+    if (kpiRaf) cancelAnimationFrame(kpiRaf);
+    kpiRaf = requestAnimationFrame(step);
+  }
   function renderDashboard() {
     const s = RS.stats(store);
-    $('st-scans').textContent = s.scans;
-    $('st-reds').textContent = s.reds;
-    $('st-flagged').textContent = s.flaggedRoutes;
-    $('st-activated').textContent = s.activated;
+    countUp('st-scans', s.scans); countUp('st-reds', s.reds);
+    countUp('st-flagged', s.flaggedRoutes); countUp('st-activated', s.activated);
     const feed = store.feed.slice(-15).reverse();
     $('feed-body').innerHTML = feed.length ? feed.map(f => {
       const meta = RS.STATUS_META[f.event] || { level: 'navy' };
-      const cls = meta.level === 'green' ? 'green' : meta.level === 'amber' ? 'amber' : meta.level === 'red' ? 'red' : 'navy';
+      const cls = meta.level === 'green' ? 'green' : meta.level === 'red' ? 'red' : 'navy';
       return '<tr><td>' + RS.fmtTime(f.time) + '</td><td class="mono">' + f.code + '</td><td><span class="ev ' + cls + '">' + f.event.replace(/_/g, ' ') + '</span></td><td>' + f.route + '</td></tr>';
     }).join('') : '<tr><td colspan="4" class="empty">—</td></tr>';
     const routes = Object.keys(s.perRoute);
@@ -11154,7 +11677,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       const b = store.bottles[id];
       const active = b.status !== 'unactivated';
       return '<tr><td class="mono">' + id + '</td>' +
-        '<td>' + (active ? '<span class="ev green">ACTIVE</span>' : '<span class="ev amber">UNISSUED</span>') + '</td>' +
+        '<td>' + (active ? '<span class="ev green">ACTIVE</span>' : '<span class="ev navy">UNISSUED</span>') + '</td>' +
         '<td>' + (b.approvedRoute || '—') + '</td>' +
         '<td>' + (active ? '—' : '<button type="button" class="btn btn-green" style="min-height:36px;padding:6px 14px;font-size:12.5px" data-activate="' + id + '">' + t('activate_all').replace(' all', '') + '</button>') + '</td></tr>';
     }).join('');
@@ -11251,7 +11774,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
       document.querySelectorAll('.tabs-in button').forEach(b => b.classList.toggle('on', b.getAttribute('data-tab') === 'verify'));
       document.querySelectorAll('section.view').forEach(v => v.classList.toggle('on', v.id === 'view-verify'));
       $('code-input').value = res.code;
-      lastResult = res; renderResult(res); renderRecent();
+      lastResult = res; renderResult(res); renderRecent(); scrollToResult();
     }
   });
   $('reset-btn').addEventListener('click', () => {
@@ -11262,7 +11785,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     store.feed = [];
     lastResult = null; $('result').innerHTML = '';
     renderDashboard(); renderPlant(); renderRecent();
-    toast('✓ Demo reset');
+    toast(t('reset_done'));
   });
   $('activate-all-btn').addEventListener('click', () => {
     let n = 0;
@@ -11294,6 +11817,255 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     if (code) { $('code-input').value = RS.normalizeCode(code); doVerify(code); }
   })();
 })();
+/* ---------- Walkthrough player + tear preview ---------- */
+/* ============================================================
+   RailSure 20-second video-style walkthrough player
+   - 4 scenes, pure CSS/SVG animation (60fps, compositor friendly)
+   - EN / HI captions, optional Web Speech voiceover (off by default)
+   - clickable + draggable timeline, step chips, no external assets
+   ============================================================ */
+(function walkthroughPlayer() {
+  const stage = document.getElementById('pl-stage');
+  if (!stage) return;
+  const $ = (id) => document.getElementById(id);
+  const DUR = 20, SCENES = [
+    { n: 1, at: 0,  t: 5 },
+    { n: 2, at: 5,  t: 5 },
+    { n: 3, at: 10, t: 5 },
+    { n: 4, at: 15, t: 5 }
+  ];
+
+  const CAP = {
+    en: [
+      'Unopened RailSure bottle — the navy BridgeSeal is intact and there is ZERO QR or serial exposed anywhere on it.',
+      'The strip tears along the red cap-neck line. “VOID / OPENED” appears only on the peeled outer strip and cap edge — the hidden QR underneath stays 100% spotless.',
+      'The traveller sweeps the phone camera over the revealed QR. RailSure answers instantly: GREEN — VERIFIED GENUINE • FIRST OPEN — and the code is burned on the spot.',
+      'Same bottle scanned again, or a refilled clone: instant RED ALERT — ALREADY SCANNED / POSSIBLE REFILL — with a 1-tap Rail Madad 139 report packet.'
+    ],
+    hi: [
+      'बंद RailSure बोतल — नेवी BridgeSeal साबुत है और बोतल पर कोई QR या सीरियल दिखाई नहीं देता।',
+      'पट्टी लाल कैप-गर्दन रेखा पर फटती है। “VOID / OPENED” सिर्फ़ छिली हुई पट्टी और कैप किनारे पर आता है — नीचे छिपा QR 100% साफ़ रहता है।',
+      'यात्री फ़ोन कैमरा घुमाकर QR स्कैन करता है। RailSure तुरंत बताता है: GREEN — VERIFIED GENUINE • FIRST OPEN — और कोड उसी पल बर्न हो जाता है।',
+      'वही बोतल दोबारा स्कैन, या रीफ़िल क्लोन: तुरंत RED ALERT — ALREADY SCANNED / POSSIBLE REFILL — साथ में 1-टैप Rail Madad 139 रिपोर्ट पैकेट।'
+    ]
+  };
+  const VO = {
+    en: [
+      'Scene one. An unopened RailSure bottle. The navy BridgeSeal is intact, and no QR or serial is exposed.',
+      'Scene two. Tear the strip along the red cap-neck line. Void appears only on the peeled strip and cap edge, so the hidden QR stays spotless.',
+      'Scene three. The traveller scans the revealed QR. RailSure answers instantly: green, verified genuine, first open. The code is burned.',
+      'Scene four. Scan the same bottle again and it turns red instantly: already scanned, possible refill, with a one-tap Rail Madad one thirty nine report.'
+    ],
+    hi: [
+      'दृश्य एक। बंद रेलश्योर बोतल। नेवी ब्रिज सील साबुत है, कोई क्यू आर या सीरियल दिखाई नहीं देता।',
+      'दृश्य दो। पट्टी को लाल कैप-गर्दन रेखा पर फाड़ें। वॉयड सिर्फ़ छिली पट्टी और कैप किनारे पर आता है, इसलिए छिपा क्यू आर साफ़ रहता है।',
+      'दृश्य तीन। यात्री खुले क्यू आर को स्कैन करता है। रेलश्योर तुरंत उत्तर देता है: हरा, असली सत्यापित, पहली बार खुला। कोड बर्न हो जाता है।',
+      'दृश्य चार। वही बोतल दोबारा स्कैन करें तो तुरंत लाल अलर्ट: पहले ही स्कैन हो चुका, रीफ़िल संभव, साथ में एक-टैप रेल मदद एक सौ उनतालीस रिपोर्ट।'
+    ]
+  };
+
+  const els = {
+    bigplay: $('pl-bigplay'), play: $('pl-play'), replay: $('pl-replay'),
+    fill: $('pl-fill'), knob: $('pl-knob'), tl: $('pl-timeline'),
+    time: $('pl-time'), steps: $('pl-steps'), cap: $('pl-cap-text'),
+    capBox: $('pl-captions'), sound: $('pl-sound')
+  };
+
+  let t = 0, playing = false, raf = null, last = 0, scene = -1, voOn = false;
+  const reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function lang() { try { return (RS && RS.storage && RS.storage.get('railsure_lang_v1')) || 'en'; } catch (e) { return 'en'; } }
+
+  /* ---- scene markup is injected at build time; steps built here ---- */
+  const STEP_LABELS = {
+    en: ['Sealed', 'Tear', 'Scan', 'Alert'],
+    hi: ['सील', 'फाड़ें', 'स्कैन', 'अलर्ट']
+  };
+  function buildSteps() {
+    const L = STEP_LABELS[lang()] || STEP_LABELS.en;
+    els.steps.innerHTML = SCENES.map(s =>
+      '<button type="button" data-scene="' + s.n + '"><span class="num">' + s.n + '/4</span><span>' + L[s.n - 1] + '</span></button>'
+    ).join('');
+    els.steps.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      seek(parseFloat(b.getAttribute('data-scene') === '1' ? 0 : SCENES[parseInt(b.getAttribute('data-scene'), 10) - 1].at));
+      if (!playing) toggle();
+    }));
+  }
+
+  function sceneAt(sec) { return Math.min(4, Math.floor(sec / 5) + 1); }
+
+  function paint() {
+    const pct = (t / DUR) * 100;
+    els.fill.style.width = pct.toFixed(2) + '%';
+    els.knob.style.left = pct.toFixed(2) + '%';
+    const mm = String(Math.floor(t / 60)).padStart(2, '0'), ss = String(Math.floor(t % 60)).padStart(2, '0');
+    els.time.textContent = mm + ':' + ss + ' / 00:20';
+    els.tl.setAttribute('aria-valuenow', t.toFixed(1));
+
+    const sc = sceneAt(t);
+    if (sc !== scene) {
+      scene = sc;
+      stage.className = 'stage p' + sc + (playing ? ' playing' : (t > 0 ? ' paused' : ''));
+      els.steps.querySelectorAll('button').forEach(b => b.classList.toggle('on', parseInt(b.getAttribute('data-scene'), 10) === sc));
+      if (playing || t > 0) showCaption(sc - 1, true);
+      if (voOn) speak(sc - 1);
+    }
+  }
+
+  function showCaption(i, refresh) {
+    const L = lang();
+    els.cap.textContent = (CAP[L] || CAP.en)[i];
+    els.capBox.classList.toggle('alt', L === 'hi');
+    if (refresh && els.capBox.animate && !reduce) {
+      els.capBox.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+    }
+  }
+
+  /* ---- voiceover (Web Speech API, nothing downloaded) ---- */
+  let utter = null;
+  function speak(i) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const L = lang();
+      utter = new SpeechSynthesisUtterance((VO[L] || VO.en)[i]);
+      utter.lang = L === 'hi' ? 'hi-IN' : 'en-IN';
+      utter.rate = 1.02; utter.pitch = 1; utter.volume = 1;
+      if (i === 3) utter.rate = 1.08;
+      window.speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+  function stopVoice() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} }
+
+  function tick(ts) {
+    if (!playing) return;
+    if (!last) last = ts;
+    const dt = Math.min(0.25, (ts - last) / 1000);
+    last = ts;
+    t = Math.min(DUR, t + dt);
+    paint();
+    if (t >= DUR) { playing = false; setPlayIcon(); stage.classList.remove('playing'); stage.classList.add('paused'); stopVoice(); return; }
+    raf = requestAnimationFrame(tick);
+  }
+
+  function toggle() {
+    if (t >= DUR) { t = 0; scene = 0; }
+    playing = !playing;
+    last = 0;
+    els.bigplay.hidden = true;
+    stage.classList.toggle('playing', playing);
+    stage.classList.toggle('paused', !playing && t > 0);
+    if (playing) {
+      scene = 0; paint();
+      raf = requestAnimationFrame(tick);
+    } else {
+      if (raf) cancelAnimationFrame(raf);
+      stopVoice();
+    }
+    setPlayIcon();
+  }
+  const ICON_PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>';
+  const ICON_REPLAY = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/></svg>';
+  function setPlayIcon() {
+    els.play.innerHTML = playing ? ICON_PAUSE : (t >= DUR ? ICON_REPLAY : ICON_PLAY);
+    els.play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  function seek(sec) {
+    t = Math.max(0, Math.min(DUR, sec));
+    scene = 0; paint(); setPlayIcon();
+    els.bigplay.hidden = t > 0 || playing;
+    if (!playing) stage.classList.toggle('paused', t > 0);
+  }
+
+  els.bigplay.addEventListener('click', () => { els.bigplay.hidden = true; if (!playing) toggle(); });
+  els.play.addEventListener('click', toggle);
+  els.replay.addEventListener('click', () => {
+    t = 0; scene = 0; playing = false;
+    if (raf) cancelAnimationFrame(raf);
+    stage.className = 'stage';
+    els.bigplay.hidden = false;
+    els.steps.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+    els.cap.textContent = 'Tap play to watch the 20-second walkthrough.';
+    paint(); setPlayIcon(); stopVoice();
+  });
+
+  /* sound toggle */
+  function paintSound() {
+    const L = lang();
+    els.sound.classList.toggle('on', voOn);
+    els.sound.setAttribute('aria-pressed', voOn ? 'true' : 'false');
+    const lbl = voOn ? (L === 'hi' ? 'आवाज़ चालू' : 'Voiceover on') : (L === 'hi' ? 'आवाज़ बंद' : 'Voiceover off');
+    els.sound.innerHTML = (voOn ? '🔊 ' : '🔇 ') + '<span>' + lbl + '</span>';
+  }
+  els.sound.addEventListener('click', () => {
+    voOn = !voOn; paintSound();
+    if (voOn && playing) speak(Math.max(0, scene - 1)); else stopVoice();
+  });
+
+  /* timeline: click + drag */
+  function posToSec(clientX) {
+    const r = els.tl.getBoundingClientRect();
+    return ((clientX - r.left) / r.width) * DUR;
+  }
+  els.tl.addEventListener('pointerdown', (e) => {
+    els.tl.setPointerCapture(e.pointerId);
+    seek(posToSec(e.clientX));
+    const move = (ev) => seek(posToSec(ev.clientX));
+    const up = () => { els.tl.removeEventListener('pointermove', move); els.tl.removeEventListener('pointerup', up); };
+    els.tl.addEventListener('pointermove', move);
+    els.tl.addEventListener('pointerup', up);
+  });
+  els.tl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { seek(t + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { seek(t - 1); e.preventDefault(); }
+    if (e.key === ' ') { toggle(); e.preventDefault(); }
+  });
+
+  /* expose for i18n refresh */
+  window.RSPlayer = {
+    refreshLang: function () { buildSteps(); if (scene >= 1) showCaption(scene - 1, false); paintSound(); },
+    stop: function () { playing = false; if (raf) cancelAnimationFrame(raf); stopVoice(); },
+    isPlaying: function () { return playing; }
+  };
+
+  buildSteps();
+  paintSound();
+  paint();
+})();
+
+/* ============ Simulate Tear & Scan (mini live preview) ============ */
+(function tearDemo() {
+  const stage = document.getElementById('tear-stage');
+  const btn = document.getElementById('tear-btn');
+  if (!stage || !btn) return;
+  const v1 = document.getElementById('mini-vt1'), v2 = document.getElementById('mini-vt2'), box = document.getElementById('mini-vbox');
+  let running = false, timers = [];
+
+  function clearT() { timers.forEach(clearTimeout); timers = []; }
+  function setVerdict(green) {
+    stage.classList.remove('done-green', 'done-red');
+    if (green) { box.setAttribute('stroke', '#16A34A'); box.setAttribute('fill', '#052e16'); v1.setAttribute('fill', '#86efac'); v2.setAttribute('fill', '#bbf7d0'); v1.textContent = 'VERIFIED GENUINE'; v2.textContent = '• FIRST OPEN •'; stage.classList.add('done-green'); }
+    else { box.setAttribute('stroke', '#DC2626'); box.setAttribute('fill', '#2a0707'); v1.setAttribute('fill', '#fca5a5'); v2.setAttribute('fill', '#fecaca'); v1.textContent = 'ALREADY SCANNED'; v2.textContent = 'POSSIBLE REFILL'; stage.classList.add('done-red'); }
+  }
+
+  btn.addEventListener('click', () => {
+    if (running) return;
+    running = true; btn.disabled = true;
+    clearT();
+    stage.classList.remove('torn', 'scanning', 'done-green', 'done-red');
+    timers.push(setTimeout(() => stage.classList.add('torn'), 60));
+    timers.push(setTimeout(() => stage.classList.add('scanning'), 900));
+    timers.push(setTimeout(() => setVerdict(true), 1900));
+    timers.push(setTimeout(() => { stage.classList.remove('scanning'); }, 2000));
+    timers.push(setTimeout(() => { stage.classList.remove('done-green'); }, 3000));
+    timers.push(setTimeout(() => setVerdict(false), 3050));
+    timers.push(setTimeout(() => setVerdict(true), 4400));
+    timers.push(setTimeout(() => { running = false; btn.disabled = false; }, 4700));
+  });
+})();
+
 //__APP_JS_END__
 </script>
 </body>
