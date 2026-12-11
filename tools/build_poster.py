@@ -175,13 +175,13 @@ def build(gap, out_pdf, render_png=False):
     y = draw_line(c, M, y, "2-Layer Anti-Tamper Security for Railway Drinking Water",
                   "AM", 27, DIM) + 8
     draw_line(c, M, y, "Top 60 College Finalist  •  Sole College Finalist — IRCTC Safe Drinking Water Challenge",
-              "AS", 21, G_ACC)
+              "AS", 24, G_ACC)
     # author block (right)
     ay = 66
     for s in ("Jayant Kumar • B.Sc. AI & ML (Sem 2), Marwari College, Ranchi",
               "UID: 123213 • SID: YI26-13230",
               "SBI Youth Ideathon 2026 Grand Finale • IIT Delhi • 16 Dec 2026"):
-        ay = draw_line(c, 0, ay, s, "AM", 21, DIM, align="right", right=W - M) + 13
+        ay = draw_line(c, 0, ay, s, "AM", 24, DIM, align="right", right=W - M) + 13
 
     # ============================================================ layout budget
     y = HDR + gap
@@ -222,19 +222,24 @@ def build(gap, out_pdf, render_png=False):
     LWD = int(0.68 * (CW - 44))          # left stage width
     RWD = CW - 44 - LWD                  # right QR card width
     from reportlab.lib.utils import ImageReader
-    ir = ImageReader(HERO)
+    from PIL import Image as _PILImage
+    _hero = _PILImage.open(HERO).convert("RGB")
+    _hw, _hh = _hero.size
+    # cleanly crop the bottom-right corner so no sparkle/mark can be embedded
+    _hero = _hero.crop((0, 0, _hw - 80, _hh - 48))
+    ir = ImageReader(_hero)
     iw_px, ih_px = ir.getSize()
     stage_h = LWD * ih_px / float(iw_px)  # exact aspect, no crop
     # left: dark navy stage with the exact image full-bleed
     band_top = y
     c.setFillColor(NAVY)
     c.rect(M, H - band_top - stage_h, LWD, stage_h, stroke=0, fill=1)
-    c.drawImage(HERO, M, H - band_top - stage_h, width=LWD, height=stage_h,
+    c.drawImage(ir, M, H - band_top - stage_h, width=LWD, height=stage_h,
                 mask="auto", preserveAspectRatio=False)
     # callout chip helper
     def chip(cx, cy_top, text, tx, ty, anchor="left"):
-        c.setFont("AS", 21)
-        tw_ = sw(text, "AS", 21)
+        c.setFont("AS", 24)
+        tw_ = sw(text, "AS", 24)
         pw, ph = tw_ + 44, 50
         px = cx if anchor == "left" else cx - pw
         # leader line + dot (draw under chip)
@@ -248,9 +253,9 @@ def build(gap, out_pdf, render_png=False):
         c.setFillColor(WHITE)
         c.roundRect(px, H - cy_top - ph, pw, ph, 6, stroke=0, fill=1)
         c.setFillColor(NAVY)
-        c.setFont("AS", 21)
-        asc = pdfmetrics.getAscent("AS", 21)
-        desc = pdfmetrics.getDescent("AS", 21)
+        c.setFont("AS", 24)
+        asc = pdfmetrics.getAscent("AS", 24)
+        desc = pdfmetrics.getDescent("AS", 24)
         lh = asc - desc
         baseline = H - cy_top - ph + (ph - lh) / 2.0 + asc
         c.drawString(px + 22, baseline, text)
@@ -272,7 +277,7 @@ def build(gap, out_pdf, render_png=False):
     content.append(("url", "kingxjayant.github.io/railsure"))
     content.append(("cap", "Works on any phone camera  •  No app  •  Offline ready"))
     ch_txt = 33 * 1.15
-    cap_h = para_h(content[3][1], "AM", 21, RWD - 80, 21 * 1.35)
+    cap_h = para_h(content[3][1], "AM", 24, RWD - 80, 24 * 1.35)
     total = ch_txt + 26 + qsize + 22 + 26 * 1.35 + 12 + cap_h
     ty = y + (stage_h - total) / 2.0
     ty = draw_line(c, rx + RWD / 2, ty, "SCAN TO TEST LIVE", "AX", 33, NAVY, align="center") + 26
@@ -281,7 +286,7 @@ def build(gap, out_pdf, render_png=False):
     ty += qsize + 22
     ty = draw_line(c, rx + RWD / 2, ty, "kingxjayant.github.io/railsure",
                    "AS", 26, NAVY, align="center") + 12
-    para(c, rx + 40, ty, content[3][1], "AM", 21, SLATE, RWD - 80, 21 * 1.35, align="center")
+    para(c, rx + 40, ty, content[3][1], "AM", 24, SLATE, RWD - 80, 24 * 1.35, align="center")
     y += stage_h + gap
 
     # ============================================================ 4. VERDICT BAND
@@ -346,7 +351,7 @@ def build(gap, out_pdf, render_png=False):
         left_h += para_h(lab, "AS", 27, iw1, 27 * 1.3) + 6
         left_h += 31 * 1.2 + 6
         left_h += para_h(desc, "AR", 26, iw1) + 18
-    left_h += para_h(note, "AM", 21, iw1, 21 * 1.4) + 44 - 18
+    left_h += para_h(note, "AM", 24, iw1, 24 * 1.4) + 44 - 18
 
     streams = [
         ("1. B2G / B2B Fee",
@@ -381,24 +386,24 @@ def build(gap, out_pdf, render_png=False):
         iy = draw_line(c, ix, iy, cost, "AX", 31, NAVY) + 6
         iy = para(c, ix, iy, desc, "AR", 26, BODY, iw) + 18
     # note with emphasised pilot figure
-    note_lines = wrap(note, "AM", 21, iw)
+    note_lines = wrap(note, "AM", 24, iw)
     for ln in note_lines:
         if "Rs 5–6 Lakh" in ln:
             # split draw with emphasis
             head, _, tail = ln.partition("Rs 5–6 Lakh")
             xoff = ix
-            c.setFillColor(SLATE); c.setFont("AM", 21)
-            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AM", 21), head)
-            xoff += sw(head, "AM", 21)
-            c.setFillColor(NAVY); c.setFont("AX", 21)
-            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AX", 21), "Rs 5–6 Lakh")
-            xoff += sw("Rs 5–6 Lakh", "AX", 21)
-            c.setFillColor(SLATE); c.setFont("AM", 21)
-            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AM", 21), tail)
+            c.setFillColor(SLATE); c.setFont("AM", 24)
+            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AM", 24), head)
+            xoff += sw(head, "AM", 24)
+            c.setFillColor(NAVY); c.setFont("AX", 24)
+            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AX", 24), "Rs 5–6 Lakh")
+            xoff += sw("Rs 5–6 Lakh", "AX", 24)
+            c.setFillColor(SLATE); c.setFont("AM", 24)
+            c.drawString(xoff, H - iy - pdfmetrics.getAscent("AM", 24), tail)
         else:
-            c.setFillColor(SLATE); c.setFont("AM", 21)
-            c.drawString(ix, H - iy - pdfmetrics.getAscent("AM", 21), ln)
-        iy += 21 * 1.4
+            c.setFillColor(SLATE); c.setFont("AM", 24)
+            c.drawString(ix, H - iy - pdfmetrics.getAscent("AM", 24), ln)
+        iy += 24 * 1.4
 
     # right card
     card(c, ex2, y, ew2, eh)
