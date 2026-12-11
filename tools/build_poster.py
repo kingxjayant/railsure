@@ -225,8 +225,18 @@ def build(gap, out_pdf, render_png=False):
     from PIL import Image as _PILImage
     _hero = _PILImage.open(HERO).convert("RGB")
     _hw, _hh = _hero.size
-    # cleanly crop the bottom-right corner so no sparkle/mark can be embedded
-    _hero = _hero.crop((0, 0, _hw - 80, _hh - 48))
+    # Cleanly mask out ONLY the tiny bottom-right corner sparkle: crop the
+    # right edge 20px BEFORE the sparkle bbox starts (measured x2576-2623,
+    # y1387-1434 on the 2720x1531 export -> crop at x2556). Never crop the
+    # bottom — the baked-in "1. UNOPENED / 2. TEAR TO VERIFY" captions sit
+    # along the bottom edge (y1427-1483).
+    import numpy as _np
+    _corner = _np.asarray(_hero).astype(int)[int(_hh * 0.85):, int(_hw * 0.85):].mean(axis=2)
+    _ys, _xs = _np.nonzero(_corner > _np.median(_corner) + 30)
+    _crop_r = _hw
+    if len(_xs):
+        _crop_r = max(200, int(_xs.min()) + int(_hw * 0.85) - 20)
+    _hero = _hero.crop((0, 0, _crop_r, _hh))
     ir = ImageReader(_hero)
     iw_px, ih_px = ir.getSize()
     stage_h = LWD * ih_px / float(iw_px)  # exact aspect, no crop
@@ -237,7 +247,7 @@ def build(gap, out_pdf, render_png=False):
     c.drawImage(ir, M, H - band_top - stage_h, width=LWD, height=stage_h,
                 mask="auto", preserveAspectRatio=False)
     # callout chip helper
-    def chip(cx, cy_top, text, tx, ty, anchor="left"):
+    def chip(cx, cy_top, text, tx, ty, anchor="left", dot=WHITE):
         c.setFont("AS", 24)
         tw_ = sw(text, "AS", 24)
         pw, ph = tw_ + 44, 50
@@ -247,7 +257,7 @@ def build(gap, out_pdf, render_png=False):
         c.setLineWidth(2.5)
         sx = px + pw if anchor == "left" else px
         c.line(sx, H - cy_top - ph / 2, tx, H - ty)
-        c.setFillColor(WHITE)
+        c.setFillColor(dot)
         c.circle(tx, H - ty, 7, stroke=0, fill=1)
         # chip
         c.setFillColor(WHITE)
@@ -260,12 +270,20 @@ def build(gap, out_pdf, render_png=False):
         baseline = H - cy_top - ph + (ph - lh) / 2.0 + asc
         c.drawString(px + 22, baseline, text)
 
-    # image-internal targets (fractions of displayed image)
-    t1 = (M + 0.397 * LWD, band_top + 0.30 * stage_h)   # Layer 1 strip on left bottle
-    t2 = (M + 0.632 * LWD, band_top + 0.475 * stage_h)  # Layer 2 QR on right bottle
+    # image-internal targets, as fractions of the CROPPED image actually drawn.
+    # Measured on the new hero export (2720x1531, right-cropped past sparkle):
+    #   t1 = clean navy gap on the left bottle's BridgeSeal strip, between
+    #        RAILSURE (ends y404) and the red tear line (starts y427) -> (1121, 415)
+    #   t2 = immediately right of the white QR card at QR-centre height -> (1690, 616)
+    #        Leader path stays right of the card edge (x1667) for the whole
+    #        approach below y453, so it NEVER touches "SCAN TO VERIFY"
+    #        (y552-578) or the QR modules (x1567-1637, y587-653).
+    _w, _h = float(iw_px), float(ih_px)
+    t1 = (M + (1121.0 / _w) * LWD, band_top + (415.0 / _h) * stage_h)
+    t2 = (M + (1690.0 / _w) * LWD, band_top + (616.0 / _h) * stage_h)
     chip(M + 26, band_top + 26, "Layer 1: VOID BridgeSeal (Zero external code)", *t1)
-    chip(M + LWD - 26, band_top + 0.335 * stage_h,
-         "Layer 2: Hidden QR revealed on tear", *t2, anchor="right")
+    chip(M + LWD - 26, band_top + 26,
+         "Layer 2: Hidden QR revealed on tear", *t2, anchor="right", dot=NAVY)
 
     # right: white QR card, navy frame
     rx = M + LWD + 44
