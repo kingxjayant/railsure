@@ -31,7 +31,6 @@ header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%); colo
 .langtoggle{display:flex; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); border-radius:999px; overflow:hidden;}
 .langtoggle button{background:transparent; border:0; color:#dbeafe; font-weight:700; font-size:13px; padding:7px 14px;}
 .langtoggle button.on{background:#fff; color:var(--navy);}
-.netpill{font-size:11.5px; font-weight:700; padding:6px 11px; border-radius:999px; background:rgba(22,163,74,.25); color:#bbf7d0; border:1px solid rgba(187,247,208,.5);}
 
 
 /* ---------- Tabs ---------- */
@@ -170,9 +169,6 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 @keyframes shimmer{0%{transform:translateX(-100%);} 55%{transform:translateX(100%);} 100%{transform:translateX(100%);}}
 @media (prefers-reduced-motion: reduce){ header::after{animation:none;} }
 
-/* ---------- NET PILL (offline = neutral navy, never yellow) ---------- */
-.netpill.off{background:rgba(147,197,253,.20); color:#dbeafe; border-color:rgba(191,219,254,.55);}
-
 /* ---------- Neutral offline strip (navy, never yellow) ---------- */
 .offline-strip{margin-top:10px; background:#eff6ff; border:1px dashed #1d4ed8; color:#0B1F3A; border-radius:10px; padding:9px 12px; font-size:12.5px; font-weight:700; display:flex; gap:8px; align-items:flex-start;}
 
@@ -185,19 +181,31 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
    1) VIDEO-STYLE WALKTHROUGH PLAYER  (16:9, top of Verify)
    ============================================================ */
 .player-card{background:#07162b; border:1px solid #1e3a63; border-radius:18px; padding:12px; margin:0 0 16px;
-  box-shadow:0 10px 30px rgba(7,22,43,.35); position:relative; overflow:hidden;}
-.player-card::before{content:""; position:absolute; top:0; left:0; right:0; height:2px;
-  background:linear-gradient(90deg,#16A34A,#38bdf8,#DC2626); opacity:.85;}
-.player-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; flex-wrap:wrap;}
+  box-shadow:0 10px 30px rgba(7,22,43,.35); position:relative; overflow:hidden;
+  /* FLOW LAYOUT: top bar / stage / caption bar / controls are stacked siblings.
+     Only the 2px gradient stripe is absolute — it carries no content. */
+  display:flex; flex-direction:column;}
+.player-card::before{content:""; flex:0 0 auto; display:block; height:2px; margin-bottom:9px;
+  background:linear-gradient(90deg,#16A34A,#38bdf8,#DC2626); opacity:.85; border-radius:2px;}
+.player-head{flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px 10px;
+  margin:0 0 9px; flex-wrap:wrap; position:relative; z-index:2;}
+.player-head .fbadge{margin-left:auto;}
 .player-kicker{font-size:10.5px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase; color:#7dd3fc;}
 .player-kicker b{color:#fff;}
+/* chapter badge — lives in the TOP BAR, never over the stage */
+.fbadge{display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:900; letter-spacing:.7px;
+  text-transform:uppercase; white-space:nowrap; color:#dbeafe; background:rgba(147,197,253,.14);
+  border:1px solid rgba(147,197,253,.45); border-radius:999px; padding:5px 10px; line-height:1;}
+.fbadge.green{color:#dcfce7; background:rgba(22,163,74,.28); border-color:rgba(134,239,172,.7);}
+.fbadge.red{color:#fee2e2; background:rgba(220,38,38,.30); border-color:rgba(252,165,165,.7);}
 .player-sound{border:1.5px solid rgba(147,197,253,.45); background:rgba(147,197,253,.12); color:#dbeafe;
   font-size:11.5px; font-weight:800; padding:7px 12px; border-radius:999px; min-height:34px; display:inline-flex; align-items:center; gap:6px;}
 .player-sound.on{background:#16A34A; border-color:#16A34A; color:#fff;}
 
-.stage{position:relative; width:100%; aspect-ratio:16/9; border-radius:13px; overflow:hidden;
-  background:radial-gradient(120% 100% at 50% 0%,#12294d 0%,#07162b 62%,#040e1c 100%);
-  border:1px solid #1e3a63; contain:paint;}
+.stage{position:relative; display:block; flex:0 0 auto; width:100%; aspect-ratio:16/9; border-radius:13px;
+  overflow:hidden; background:radial-gradient(120% 100% at 50% 0%,#12294d 0%,#07162b 62%,#040e1c 100%);
+  border:1px solid #1e3a63; contain:paint; isolation:isolate; z-index:1;
+  /* everything in here is stage-only: bottle, peel overlays, phone, play veil */}
 @supports not (aspect-ratio: 16/9){ .stage{padding-top:56.25%;} .scene{position:absolute; inset:0;} }
 .stage > svg{position:absolute; inset:0; width:100%; height:100%; display:block;}
 
@@ -217,7 +225,7 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 .bigplay[hidden]{display:none;}
 
 /* scene step chips */
-.steps{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap;}
+.steps{flex:0 0 auto; display:flex; gap:6px; margin:10px 0 0; flex-wrap:wrap; position:relative; z-index:2;}
 .steps button{flex:1 1 0; min-width:0; border:1.5px solid rgba(147,197,253,.35); background:rgba(147,197,253,.10);
   color:#cbd5e1; border-radius:9px; padding:8px 6px; font-size:11px; font-weight:800; min-height:38px;
   display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; line-height:1.15;}
@@ -226,8 +234,8 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 .steps button.on .num{color:#eafff1;}
 .steps button:active{transform:scale(.97);}
 
-/* controls row */
-.ctrls{display:flex; align-items:center; gap:8px; margin-top:9px; flex-wrap:wrap;}
+/* controls row — FLOW block at the bottom, fully outside the stage */
+.ctrls{flex:0 0 auto; display:flex; align-items:center; gap:8px; margin:9px 0 0; flex-wrap:wrap; position:relative; z-index:2;}
 .ctlbtn{border:1.5px solid rgba(147,197,253,.35); background:rgba(147,197,253,.10); color:#e2e8f0;
   border-radius:9px; min-width:44px; min-height:40px; padding:0 12px; font-size:13px; font-weight:800;
   display:inline-flex; align-items:center; justify-content:center; gap:6px;}
@@ -236,7 +244,7 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 .timecode{font-family:ui-monospace,Menlo,Consolas,monospace; font-size:11.5px; font-weight:700; color:#93c5fd; margin-left:auto;}
 
 /* timeline */
-.timeline{position:relative; height:22px; margin-top:8px; display:flex; align-items:center; cursor:pointer;
+.timeline{position:relative; flex:0 0 auto; height:22px; margin:8px 0 0; display:flex; align-items:center; cursor:pointer;
   touch-action:none; user-select:none; -webkit-user-select:none;}
 .timeline .rail{position:absolute; left:0; right:0; height:6px; border-radius:999px; background:#1e3a63; overflow:hidden;}
 .timeline .fill{position:absolute; left:0; top:0; bottom:0; width:0%; border-radius:999px;
@@ -246,10 +254,10 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
   border-radius:50%; background:#fff; border:3px solid #16A34A; box-shadow:0 1px 6px rgba(0,0,0,.5); transition:left .08s linear;}
 
 /* captions */
-.captions{margin-top:9px; background:rgba(2,10,22,.92); border:1px solid rgba(147,197,253,.28); border-radius:10px;
+.captions{background:rgba(2,10,22,.92); border:1px solid rgba(147,197,253,.28); border-radius:10px;
   padding:9px 12px; color:#f1f5f9; font-size:12.8px; font-weight:650; line-height:1.4; min-height:52px;
   display:flex; gap:9px; align-items:flex-start;}
-.captions .cc{flex:0 0 auto; font-size:9.5px; font-weight:900; letter-spacing:.6px; border:1px solid #38bdf8;
+.captions .cc{flex:0 0 auto; margin-left:0; font-size:9.5px; font-weight:900; letter-spacing:.6px; border:1px solid #38bdf8;
   color:#7dd3fc; border-radius:5px; padding:2px 5px; margin-top:1px;}
 .captions.alt .cc{border-color:#16A34A; color:#86efac;}
 
@@ -434,10 +442,7 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 .rescan .rtx{font:800 10.5px/1.2 system-ui,sans-serif; color:#fee2e2; letter-spacing:.3px; text-align:center; padding:0 14px;}
 
 /* no-bridgeseal closing bar */
-.dontbuy{position:absolute; left:0; right:0; bottom:0; z-index:7; background:#7f1d1d; color:#fff;
-  font:900 10px/1 system-ui,sans-serif; letter-spacing:1.3px; text-transform:uppercase; text-align:center;
-  padding:7px 8px; transform:translateY(102%); transition:transform .5s cubic-bezier(.3,.8,.2,1);}
-.stage.dontbuy-on .dontbuy{transform:none;}
+
 
 @media (prefers-reduced-motion: reduce){
   .bstack,.bpeel,.peeledge,.sealbox,.captag,.stagetag,.safepill,.ph,.ph-view,.rew,.cam-pill,.cam-br,.dontbuy,.peeltab .arw{transition:none !important; animation:none !important;}
@@ -445,29 +450,34 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
   .stage.safe .unlockring{animation:none;}
 }
 @media (max-width:640px){
-  .stage{aspect-ratio:4/5;}
+  .stage{aspect-ratio:4/5;}   /* fixed portrait stage; header/caption/controls are siblings in flow */
+  .capbar{margin-top:8px;}
   .bstack{--bh:82%;}
   .stage.p3 .bstack, .stage.p4 .bstack{--bx:27%; --by:33%; --bh:40%;}
   .ph{height:58%; right:5%; top:56%;}
-  .fbadge{font-size:8.5px; padding:4px 7px;}
+  .fbadge{font-size:9.5px; padding:5px 8px; letter-spacing:.4px;}
   .captag{font-size:8px; padding:4px 8px;}
   .stagetag{font-size:8px;}
   .sealbox{top:24.6%; height:21.6%;}
   .peeltab .lbl{font-size:8.4px; padding:4px 9px;}
   .safepill{font-size:8.6px; padding:5px 8px; top:46%;}
   .rescan .rtx{font-size:9.5px;}
-  .dontbuy{font-size:9px; letter-spacing:1px;}
+  .dontbuy{font-size:10px; letter-spacing:.9px;}
 }
 
 /* desktop staging for scenes 3–4 (bottle glides left, phone takes the right) */
 .stage.p3 .bstack, .stage.p4 .bstack{--bx:29%; --by:49%; --bh:84%;}
 
-/* in-frame bottom caption slate */
-.fcap{position:absolute; left:0; right:0; bottom:0; z-index:6; pointer-events:none;
-  padding:16px 12px 30px; background:linear-gradient(180deg,rgba(4,9,16,0),rgba(4,9,16,.9) 58%);}
-.fcap span{display:block; margin:0 auto; max-width:88%; text-align:center;
-  font:700 10.5px/1.35 system-ui,sans-serif; color:#e9eff7; text-shadow:0 1px 3px rgba(0,0,0,.9);}
-@media (max-width:640px){ .fcap span{font-size:9px; max-width:94%;} .fcap{padding:12px 8px 26px;} }
+/* caption + closing banner bar — FLOW block directly below the stage (never over it) */
+.capbar{flex:0 0 auto; display:flex; flex-direction:column; gap:0; margin:9px 0 0; position:relative; z-index:2;}
+.capbar .captions{margin:0;}
+
+/* closing banner: in flow under the caption, expands only at the 18.5s lockup */
+.dontbuy{flex:0 0 auto; max-height:0; opacity:0; overflow:hidden; margin:0; padding:0 10px;
+  background:#7f1d1d; color:#fff; border-radius:10px; font:900 11px/1.25 system-ui,sans-serif;
+  letter-spacing:1.2px; text-transform:uppercase; text-align:center;
+  transition:max-height .3s ease, opacity .3s ease, margin .3s ease, padding .3s ease;}
+.stage.dontbuy-on ~ .capbar .dontbuy{max-height:64px; opacity:1; margin:8px 0 0; padding:9px 10px;}
 /* ============================================================
    Hero — clean dark band above the film (no duplicate photo)
    ============================================================ */
@@ -561,6 +571,8 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
 
 @media (max-width:420px){
   .player-card{padding:9px; border-radius:15px;}
+  .player-head{gap:7px; margin-bottom:8px;}
+  .player-kicker{font-size:9.5px; letter-spacing:1px;}
   .bigplay .t1{font-size:14px;} .bigplay .ring{width:62px; height:62px;}
   .captions{font-size:12px; min-height:58px;}
   .steps button{font-size:10px; padding:7px 3px;}
@@ -583,7 +595,6 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
       <button id="lang-en" class="on" type="button">EN</button>
       <button id="lang-hi" type="button">हिंदी</button>
     </div>
-    <span class="netpill" id="netpill">● <span data-i18n="online">Online</span></span>
   </div>
 </header>
 
@@ -611,6 +622,7 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
   <div class="player-head">
     <div class="player-kicker">RAILSURE <b>DEMO</b> · 20 SEC</div>
     <button type="button" class="player-sound" id="pl-sound" aria-pressed="false" data-i18n-title="player_snd_hint">🔇 <span data-i18n="player_snd_off">Voiceover off</span></button>
+    <span class="fbadge" id="pl-badge">Chapter 1 / 4 · CHECK SEAL</span>
   </div>
 
   <div class="stage" id="pl-stage">
@@ -638,8 +650,6 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
         <span class="safepill"><span class="tick">&#10003;</span>VERIFIED SAFE → NOW OPEN CAP</span>
       </div>
     </div>
-
-    <span class="fbadge" id="pl-badge">Chapter 1 / 4 · CHECK SEAL</span>
 
     <!-- matte dark phone: camera → portal GREEN → RED -->
     <div class="ph" aria-hidden="true">
@@ -704,18 +714,23 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
       </div>
     </div>
 
-    <div class="fcap"><span id="pl-fcap">Before buying: Check intact BridgeSeal. No external QR — no seal, don't buy.</span></div>
-
     <div class="rescan"><span class="rr"></span><span class="rtx">Re-scan / clone attempt on the same QR</span></div>
-    <div class="dontbuy">NO BRIDGESEAL = DO NOT BUY.</div>
 
     <button type="button" class="bigplay" id="pl-bigplay" style="z-index:8">
       <span class="ring"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>
       <span class="t1" data-i18n="player_watch">▶ Watch 20-Sec Demo: How RailSure Works</span>
       <span class="t2" data-i18n="player_watch_sub">Check seal · peel · scan · re-scan</span>
     </button>
+  </div><!-- /film -->
+  </div><!-- /stage: the stage box ends here — only stage art lives inside it -->
+
+  <!-- BLOCK 3: caption + closing banner, directly below the stage -->
+  <div class="capbar">
+    <div class="captions" id="pl-captions"><span class="cc">CC</span><span id="pl-cap-text" data-i18n="player_cap_idle">Tap play to watch the 20-second walkthrough — captions in English or हिंदी.</span></div>
+    <div class="dontbuy" id="pl-dontbuy">NO BRIDGESEAL = DO NOT BUY.</div>
   </div>
 
+  <!-- BLOCK 4: chapter pills + controls + timeline, fully outside the stage -->
   <div class="steps" id="pl-steps"></div>
 
   <div class="ctrls">
@@ -729,7 +744,6 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
     <div class="knob" id="pl-knob"></div>
   </div>
 
-  <div class="captions" id="pl-captions"><span class="cc">CC</span><span id="pl-cap-text" data-i18n="player_cap_idle">Tap play to watch the 20-second walkthrough — captions in English or हिंदी.</span></div>
   <p class="hint" style="color:#93c5fd; margin-top:8px" data-i18n="player_hint">Works on any phone camera • No app required. Voiceover uses your browser's built-in speech (off by default).</p>
 </div>
 
@@ -753,7 +767,6 @@ header::after{content:""; position:absolute; inset:0; pointer-events:none;
       <button class="btn btn-navy btn-block" id="scan-btn" type="button">📷 <span data-i18n="scan_btn">Scan QR with camera</span></button>
     </div>
     <p class="hint" data-i18n="scan_hint">Camera runs inside your browser — no app, no install. Works on any phone camera.</p>
-    <label class="toggle-row"><input type="checkbox" id="nonet-toggle"> <span data-i18n="nonet_demo">Simulate no-network stretch (test only)</span></label>
   </div>
 
 <!-- ============ SIMULATE PEEL & SCAN — mini live preview (cap stays sealed) ============ -->
@@ -11244,7 +11257,6 @@ const RS = (() => {
       current_route_label: 'I am travelling on (demo context)',
       manual_label: 'Serial number on the bottle neck', verify_btn: 'Verify',
       scan_btn: 'Scan QR with camera', scan_hint: 'Camera runs inside your browser — no app, no install. Works on any phone camera.',
-      nonet_demo: 'Simulate no-network stretch (test only)',
       demo_label: 'Demo bottles — tap to try', recent_heading: 'Recent scans on this device',
       dash_heading: 'IRCTC / QRT Enforcement Dashboard', dash_sub: 'Live fraud picture from every scan — demo records.',
       stat_scans: 'Total scans', stat_reds: 'Red alerts', stat_flagged: 'Flagged routes', stat_activated: 'Bottles activated',
@@ -11257,7 +11269,7 @@ const RS = (() => {
       serial_col: 'Serial', status_col: 'Status', route_col: 'Route', action_col: 'Action',
       tests_heading: 'Automated software tests', tests_sub: '100 deterministic checks across every state, edge case and fallback.',
       run_tests_btn: 'Run all 100 tests', scope_footer: 'RailSure is an independent student prototype (SBI Youth Ideathon 2026) using synthetic demo records for tamper-evidence and record verification. It does not test water purity.',
-      online: 'Online', offline: 'No network — SMS ready', close_btn: 'Close',
+      online: 'Online', offline: 'No network', close_btn: 'Close',
       details_heading: 'Bottle details', field_brand: 'Brand / Plant', field_batch: 'Batch ID', field_mrp: 'MRP',
       field_mfg: 'Mfg date', field_expiry: 'Expiry', field_route: 'Approved route', field_scan1: 'First scan',
       report_heading: 'Rail Madad (139) report packet', copy_btn: 'Copy packet', copied_btn: 'Copied!',
@@ -11293,7 +11305,6 @@ const RS = (() => {
       current_route_label: 'मैं इस ट्रेन में यात्रा कर रहा/रही हूँ (डेमो संदर्भ)',
       manual_label: 'बोतल की गर्दन पर सीरियल नंबर', verify_btn: 'सत्यापित करें',
       scan_btn: 'कैमरे से QR स्कैन करें', scan_hint: 'कैमरा आपके ब्राउज़र में ही चलेगा — कोई ऐप नहीं। किसी भी फ़ोन कैमरे पर चलेगा।',
-      nonet_demo: 'नेटवर्क-रहित स्थिति सिम्युलेट करें (केवल टेस्ट)',
       demo_label: 'डेमो बोतलें — आज़माने के लिए टैप करें', recent_heading: 'इस डिवाइस के हाल के स्कैन',
       dash_heading: 'IRCTC / QRT प्रवर्तन डैशबोर्ड', dash_sub: 'हर स्कैन से लाइव धोखाधड़ी तस्वीर — डेमो रिकॉर्ड।',
       stat_scans: 'कुल स्कैन', stat_reds: 'लाल अलर्ट', stat_flagged: 'चिह्नित रूट', stat_activated: 'सक्रिय बोतलें',
@@ -11306,7 +11317,7 @@ const RS = (() => {
       serial_col: 'सीरियल', status_col: 'स्थिति', route_col: 'रूट', action_col: 'एक्शन',
       tests_heading: 'स्वचालित सॉफ़्टवेयर परीक्षण', tests_sub: 'हर स्थिति, किनारे-मामले और फ़ॉलबैक पर 100 निर्णायक जांचें।',
       run_tests_btn: 'सभी 100 परीक्षण चलाएं', scope_footer: 'RailSure एक स्वतंत्र छात्र प्रोटोटाइप है (SBI Youth Ideathon 2026) — सिंथेटिक डेमो रिकॉर्ड के साथ छेड़-साक्ष्य व रिकॉर्ड सत्यापन हेतु। यह जल शुद्धता परीक्षण नहीं है।',
-      online: 'ऑनलाइन', offline: 'नेटवर्क नहीं — SMS तैयार', close_btn: 'बंद करें',
+      online: 'ऑनलाइन', offline: 'नेटवर्क नहीं', close_btn: 'बंद करें',
       details_heading: 'बोतल विवरण', field_brand: 'ब्रांड / प्लांट', field_batch: 'बैच ID', field_mrp: 'MRP',
       field_mfg: 'निर्माण तिथि', field_expiry: 'समाप्ति तिथि', field_route: 'अनुमोदित रूट', field_scan1: 'पहला स्कैन',
       report_heading: 'Rail Madad (139) रिपोर्ट पैकेट', copy_btn: 'पैकेट कॉपी करें', copied_btn: 'कॉपी हो गया!',
@@ -11711,7 +11722,8 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
   }
 
   function doVerify(code, fromScan) {
-    const online = !$('nonet-toggle').checked && navigator.onLine !== false;
+    /* always normal online verification — the no-network simulation is internal-only */
+    const online = true;
     const res = RS.verify(store, code, { deviceId: deviceId, now: Date.now(), currentRoute: currentRoute, station: 'Ranchi Jn', online: online });
     RS.saveStore(store);
     lastResult = res;
@@ -11995,19 +12007,9 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
   });
   $('run-tests-btn').addEventListener('click', renderTests);
 
-  function updateNetPill() {
-    const on = navigator.onLine !== false && !$('nonet-toggle').checked;
-    const pill = $('netpill');
-    pill.classList.toggle('off', !on);
-    pill.innerHTML = '● <span>' + (on ? t('online') : t('offline')) + '</span>';
-  }
-  window.addEventListener('online', updateNetPill);
-  window.addEventListener('offline', updateNetPill);
-  $('nonet-toggle').addEventListener('change', updateNetPill);
 
   /* ---------- Boot: auto-verify from ?code= ---------- */
   applyLang();
-  updateNetPill();
   (function boot() {
     let code = null;
     try { code = new URLSearchParams(location.search).get('code'); } catch (e) {}
@@ -12085,7 +12087,7 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     fill: $('pl-fill'), knob: $('pl-knob'), tl: $('pl-timeline'),
     time: $('pl-time'), steps: $('pl-steps'), cap: $('pl-cap-text'),
     capBox: $('pl-captions'), sound: $('pl-sound'),
-    fcap: $('pl-fcap'), badge: $('pl-badge')
+    badge: $('pl-badge')
   };
   if (!els.play || !els.tl) return;
 
@@ -12180,7 +12182,6 @@ if (typeof document !== 'undefined' && document.getElementById) (function () {
     const L = lang();
     const text = (CAP[L] || CAP.en)[i];
     els.cap.textContent = text;
-    if (els.fcap) els.fcap.textContent = text;
     els.capBox.classList.toggle('alt', L === 'hi');
     if (els.badge) {
       els.badge.textContent = 'Chapter ' + (i + 1) + ' / 4 · ' + (BADGE[L] || BADGE.en)[i];
